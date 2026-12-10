@@ -5,7 +5,7 @@ No build step, no framework, no third-party scripts, no analytics, no forms.
 
 ## What it is / ما هو
 
-A single-page site: intro, selected work (6 projects with real screenshots: three published store apps, three own products), products for sale
+A single-page site: intro, selected work (6 projects with real screenshots: three published store apps, three own products), one detail page per project under `work/`, products for sale
 (contact by WhatsApp or email), nine store apps, skills, path, certificates, contact and CV download.
 
 موقع من صفحة واحدة بالعربي (الافتراضي) وبزر للإنجليزي، ثابت بدون باك إند.
@@ -21,8 +21,10 @@ The three Mdarj cards carry one role line each ("built at Mdarj, published under
 
 ```
 index.html        all content, Arabic (.ar) and English (.en) spans side by side
+work/             one detail page per project (screens, video block, facts, store links)
 styles.css        all styling (logical properties so RTL/LTR both work)
 app.js            language toggle, stored in localStorage key "yh-lang"
+work.js           swaps the video placeholder for the YouTube embed when data-youtube is set
 .nojekyll         tells GitHub Pages to serve files as they are
 assets/           project screenshots, certificates, CV PDF
 assets/store/     images taken from the store listings of the nine apps
@@ -49,6 +51,8 @@ then open http://localhost:8080/ . There is no install step and no test suite.
 | CV | replace `assets/Youssef-Helmy-CV.pdf` |
 | New certificate | add the image to `assets/`, add a `<figure class="cert">` in the `certfeat` block |
 | Store app card | one `<li class="app">` per app in the `apps` list |
+| Video for a project | `data-youtube` on the `.video` block in `work/<slug>.html` (line 60): paste the id or the full YouTube URL, empty means the "coming soon" block stays |
+| A project's screens | `work/<slug>.html`, one `<figure class="shot">` per screen; say in the caption where the screen came from |
 
 ## Deploy
 
