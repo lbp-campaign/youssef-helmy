@@ -14,6 +14,7 @@
     frame.loading = 'lazy';
     frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
     frame.setAttribute('allowfullscreen', '');
+    el.classList.add('is-playing');
     el.innerHTML = '';
     el.appendChild(frame);
   });
