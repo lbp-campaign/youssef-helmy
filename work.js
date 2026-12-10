@@ -10,7 +10,8 @@
       if (!f) return;
       name = f + '.mp4';
     }
-    var poster = el.querySelector('.video__poster');
+    var posters = el.querySelectorAll('.video__poster');
+    var poster = posters.length ? posters[posters.length - 1] : null;
     var v = document.createElement('video');
     v.className = 'video__el' + (poster && poster.classList.contains('video__poster--contain') ? ' is-contain' : '');
     v.muted = true;
