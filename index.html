@@ -85,38 +85,44 @@
     <div class="wrap">
       <header class="section__head">
         <p class="kicker"><span class="ar">٠١ — أعمال مختارة</span><span class="en">01 — Selected work</span></p>
-        <h2><span class="ar">خمسة مشاريع، بشاشات حقيقية من التطبيق.</span><span class="en">Five projects, with real screens from the running app.</span></h2>
+        <h2><span class="ar">ستة مشاريع، كلها بشاشات حقيقية.</span><span class="en">Six projects, all with real screens.</span></h2>
         <p class="section__note">
-          <span class="ar">كل صورة هنا مأخوذة من النسخة اللي شغالة، مش من ماكيت. وحالة كل مشروع مكتوبة زي ما هي.</span>
-          <span class="en">Every image here is from a running build, not a mockup. Each project's status is written as it actually is.</span>
+          <span class="ar">الصور من التطبيقات نفسها: صور من المتجر لتلاتة منشورة، وشاشات من النسخة اللي شغالة للباقي. وحالة كل مشروع مكتوبة زي ما هي.</span>
+          <span class="en">The images come from the apps themselves: store screenshots for the three that shipped, and screens from the running build for the rest. Each project's status is written as it actually is.</span>
         </p>
       </header>
 
-      <article class="case case--lead">
+      <article class="case">
         <div class="case__head">
           <p class="case__num">01</p>
           <div>
-            <h3><span class="ar">وصلني</span><span class="en">وصلني</span></h3>
-            <p class="case__sub"><span class="ar">تطبيق نقل ركاب — عميل وسواق في كود واحد</span><span class="en">Ride-hailing — customer and driver in one codebase</span></p>
+            <h3><span class="ar">صحابة مساجد</span><span class="en">Sahabat Masjid</span></h3>
+            <p class="case__sub"><span class="ar">تطبيق مجتمع المسجد: مصلّي وإمام ومقاول</span><span class="en">Mosque community app: worshipper, imam and contractor</span></p>
           </div>
-          <p class="status"><span class="ar">قيد البناء</span><span class="en">In build</span></p>
+          <p class="status status--live"><span class="ar">منشور على Google Play</span><span class="en">Live on Google Play</span></p>
         </div>
         <div class="case__body">
           <div class="case__text">
             <p>
-              <span class="ar">تطبيق واحد بيشتغل للعميل والسواق. العميل يطلب الرحلة ويقترح سعرها، السواق يرد بعرض، والعميل يقبل، والتتبع على الخريطة، وبعد الرحلة تقييم متبادل. المحفظة بتخصم عمولة ٥٪ عند إتمام الرحلة وتتسجل على الرحلة نفسها، ولوحة الأدمن بتعرض المستخدمين والرحلات والعمولات والشكاوى.</span>
-              <span class="en">One app that serves both sides. The customer requests a trip and proposes a fare, the driver counters, the customer accepts, the trip tracks live on the map, and both rate each other at the end. The wallet takes a 5% commission at completion and records it on the trip itself, and the admin panel lists users, trips, commissions and complaints.</span>
+              <span class="ar">تطبيق واحد بيجمع المصلّي والإمام والمقاول. المصلّي بيقرأ القرآن ويسمع التلاوة، ويسجّل تسميعه والتطبيق بيعرض أحكام التجويد ونتيجة التلاوة، ويختبر حفظه، ويشوف مواقيت الصلاة وتنبيه الأذان واتجاه القبلة وأقرب المساجد على الخريطة. وبيتابع مشاريع مسجده ونسبة الإنجاز، ويسجّل مساهمة مالية أو عينية ويتابع حالتها، أو يطلب حجز المسجد لمناسبة. الإمام بيسجّل مسجده وبعد الموافقة بيدير بياناته ومشاريعه وأخباره ويستقبل عروض المقاولين، والمقاول بيقدّم عروض سعر على المناقصات المفتوحة.</span>
+              <span class="en">One app that brings the worshipper, the imam and the contractor together. A worshipper reads the Quran and listens to recitation, records a recitation and gets the tajweed rules and the result, tests their memorisation, and sees prayer times with an automatic adhan alert, a qibla compass and the nearest mosques on a map. They follow their mosque projects and progress, record a financial or in-kind contribution and track its status, or request the hall for an occasion. An imam registers the mosque and, once approved, manages its details, projects and news and receives contractor offers, and contractors submit price offers on the open tenders.</span>
+            </p>
+            <p class="case__role">
+              <span class="ar">تطبيق Flutter، اتبنى في Mdarj واتنشر تحت حساب الناشر Mdarj.</span>
+              <span class="en">Flutter app, built at Mdarj and published under the Mdarj account.</span>
             </p>
             <ul class="facts">
-              <li><span class="ar">٤٤ شاشة مصممة ومقسّمة بأدوار: مشترك، زبون، سواق، أدمن — بستايلات وكومبوننتس قابلة للتغيير من مكان واحد.</span><span class="en">44 designed screens split by role — customer, driver, admin — on shared colour and text styles with real components.</span></li>
-              <li><span class="ar">إعدادات للعمولة والعملة واسم التطبيق، فنسخة أي عميل تتبني من غير تعديل كود.</span><span class="en">Commission, currency and app name live in settings, so a client build needs no code change.</span></li>
-              <li><span class="ar">حزمة release لأندرويد مقسّمة لكل معمارية، ومعرّف التطبيق متغير من بيئة البناء.</span><span class="en">Split-per-ABI Android release builds, with the package id driven from the build environment.</span></li>
+              <li><span class="ar">القرآن والتسميع واختبار الحفظ والأذان والقبلة وأقرب المساجد شغالين من غير حساب.</span><span class="en">Quran, recitation checking, the memorisation test, adhan, qibla and nearby mosques all work without an account.</span></li>
+              <li><span class="ar">مسار كامل للمساهمة: مشاريع المسجد ونسبة الإنجاز، مساهمة مالية أو عينية بتتابع حالتها، وحجز المسجد لمناسبة.</span><span class="en">A full contribution path: mosque projects with progress, a financial or in-kind contribution you can follow, and hall booking requests.</span></li>
+              <li><span class="ar">بعربي وإنجليزي وإندونيسي.</span><span class="en">Runs in Arabic, English and Indonesian.</span></li>
             </ul>
-            <p class="chips"><span>Flutter</span><span>Dart</span><span>Maps</span><span>Wallet</span><span>RTL</span></p>
+            <p class="chips"><span>Flutter</span><span>Android</span><span>Google Play</span><span>RTL</span></p>
+            <div class="case__links">
+              <a href="https://play.google.com/store/apps/details?id=com.mdarj.sahabatmasjid" target="_blank" rel="noopener">Google Play</a>
+            </div>
           </div>
-          <div class="case__art case__art--phones">
-            <figure class="phone phone--sm"><img src="assets/wasalni-home.jpg" alt="وصلني customer home with delivery, ride and parcel options" width="640" height="1385" loading="lazy"></figure>
-            <figure class="phone phone--sm phone--lift"><img src="assets/wasalni-driver.jpg" alt="وصلني driver on the way, with trip actions" width="640" height="1385" loading="lazy"></figure>
+          <div class="case__art case__art--one">
+            <figure class="phone phone--sm"><img src="assets/store/sahabat-mosques.jpg" alt="قائمة أقرب المساجد على الخريطة في تطبيق صحابة مساجد" width="700" height="1555" loading="lazy"></figure>
           </div>
         </div>
       </article>
@@ -125,26 +131,32 @@
         <div class="case__head">
           <p class="case__num">02</p>
           <div>
-            <h3><span class="ar">عيادة النور للأسنان</span><span class="en">Al-Nour Dental Clinic</span></h3>
-            <p class="case__sub"><span class="ar">نظام عيادة بيشتغل أوفلاين على ويندوز</span><span class="en">Offline clinic system on Windows</span></p>
+            <h3><span class="ar">تنسيق</span><span class="en">Tansiq</span></h3>
+            <p class="case__sub"><span class="ar">رقمنة أعمال مقاولات مشاعر الحج</span><span class="en">Digitising contracting work at the Hajj sites</span></p>
           </div>
-          <p class="status"><span class="ar">قيد البناء</span><span class="en">In build</span></p>
+          <p class="status status--live"><span class="ar">منشور على Google Play</span><span class="en">Live on Google Play</span></p>
         </div>
         <div class="case__body">
           <div class="case__text">
             <p>
-              <span class="ar">الاستقبال كله من أول ما المريض يدخل: المرضى، المواعيد المحجوزة واللي وصلت واللي خلصت والملغية، زيارة بخريطة أسنان وإجراءات، وورقة زيارة A4 بتطلع PDF. الفلوس بأسعار كاش وتأمين، مدفوعات ورصيد لكل مريض، وحسابات موظفين بصلاحيات وسجل تدقيق. بيشتغل على جهاز واحد أو جهازين على شبكة العيادة، ومفيش أي حاجة محتاجة إنترنت.</span>
-              <span class="en">The whole reception desk: patients, appointments booked, arrived, completed and cancelled, a visit with a tooth chart and procedures, and an A4 visit sheet out to PDF. Money runs on cash and insurance price lists, payments and a balance per patient, with staff accounts, permissions and an audit trail. It runs on one machine or two on the clinic's own network, with nothing reaching the internet.</span>
+              <span class="ar">منصة بترقمن أعمال المقاولات في مشاعر الحج وتتابع سير العمليات من أرض الموقع: رفع البلاغات، متابعة الجاهزية، وتسجيل القراءات وصرفيات المياه والفرضيات أول بأول. الشاشة الرئيسية بتعرض حالة المخيمات — قيد التنفيذ، متأخرة، منتهية — وإجمالي المخيمات، ومنها تدخل على التسجيل أو على متابعة الجاهزية. شاشة البلاغات بتتفلتر بنوع البلاغ وحالته، وكل بلاغ فيه المخيم والمنطقة ورقم المشكلة.</span>
+              <span class="en">A platform that digitises contracting work at the Hajj sites and follows the work from the ground: raising reports, tracking readiness, and logging readings, water expenses and site assignments as they happen. The home screen carries the state of the camps, in progress, late or finished, with the total, and from there you go into logging or readiness follow-up. The reports screen filters by report type and status, and each report carries the camp, the area and the problem number.</span>
+            </p>
+            <p class="case__role">
+              <span class="ar">تطبيق Flutter، اتبنى في Mdarj واتنشر تحت حساب الناشر Mdarj.</span>
+              <span class="en">Flutter app, built at Mdarj and published under the Mdarj account.</span>
             </p>
             <ul class="facts">
-              <li><span class="ar">البيانات مشفرة على الجهاز، والدخول بحساب لكل موظف.</span><span class="en">Data encrypted on the machine, with a login per staff member.</span></li>
-              <li><span class="ar">عربي بالكامل من اليمين للشمال، وواجهة كمبيوتر مش موبايل مصغّر.</span><span class="en">Arabic-first right-to-left, designed as a desktop app rather than a stretched phone screen.</span></li>
+              <li><span class="ar">الشاشة الرئيسية بتحمل أرقام المخيمات: قيد التنفيذ، متأخرة، منتهية، والإجمالي.</span><span class="en">The home screen carries the camp numbers: in progress, late, finished, and the total.</span></li>
+              <li><span class="ar">منشور تحت قسم الأعمال على Google Play، وآخر تحديث ٢٣ نوفمبر ٢٠٢٦.</span><span class="en">Listed under Business on Google Play, last updated 23 November 2026.</span></li>
             </ul>
-            <p class="chips"><span>Flutter Desktop</span><span>Offline</span><span>PDF</span><span>Audit</span></p>
+            <p class="chips"><span>Flutter</span><span>Android</span><span>Google Play</span><span>RTL</span></p>
+            <div class="case__links">
+              <a href="https://play.google.com/store/apps/details?id=com.mdarj.tansiq" target="_blank" rel="noopener">Google Play</a>
+            </div>
           </div>
-          <div class="case__art">
-            <figure class="frame"><img src="assets/clinic-desk.jpg" alt="Clinic reception desk with the patient list in Arabic" width="1100" height="720" loading="lazy"></figure>
-            <figure class="frame frame--paper"><img src="assets/clinic-sheet.jpg" alt="A4 visit sheet generated as a PDF" width="794" height="1123" loading="lazy"></figure>
+          <div class="case__art case__art--one">
+            <figure class="phone phone--sm"><img src="assets/store/tansiq-home.jpg" alt="الشاشة الرئيسية في تنسيق: حالة المخيمات وتسجيل القراءات والصرفيات" width="700" height="1523" loading="lazy"></figure>
           </div>
         </div>
       </article>
@@ -152,6 +164,42 @@
       <article class="case">
         <div class="case__head">
           <p class="case__num">03</p>
+          <div>
+            <h3><span class="ar">SJC</span><span class="en">SJC</span></h3>
+            <p class="case__sub"><span class="ar">تطبيق الموظفين لشركة سمير وجمال</span><span class="en">Employee app for Samir & Gamal Company</span></p>
+          </div>
+          <p class="status status--live"><span class="ar">منشور على المتجرين</span><span class="en">Live on both stores</span></p>
+        </div>
+        <div class="case__body">
+          <div class="case__text">
+            <p>
+              <span class="ar">تطبيق الموظفين في شركة سمير وجمال: تسجيل الحضور بلمسة، وطلب الإجازة، وتحويل الفواتير لتقارير مصروفات، وعرض وتحميل قسائم الرواتب — على أندرويد وآيفون.</span>
+              <span class="en">The employee app for Samir & Gamal Company: one-tap attendance, leave requests, invoices turned into expense reports, and payslips to view and download, on Android and iPhone.</span>
+            </p>
+            <p class="case__role">
+              <span class="ar">تطبيق Flutter، اتبنى في Mdarj واتنشر تحت حساب الناشر Mdarj.</span>
+              <span class="en">Flutter app, built at Mdarj and published under the Mdarj account.</span>
+            </p>
+            <ul class="facts">
+              <li><span class="ar">أربع وحدات في شاشة واحدة: الحضور، المصروفات، الرواتب، الإجازات.</span><span class="en">Four modules on one screen: attendance, expenses, salaries, leave.</span></li>
+              <li><span class="ar">الحضور بيحسب إجمالي ساعات العمل، والمصروف بيتحول لتقرير ببند ونوع ووصف.</span><span class="en">Attendance totals the working hours, and an expense becomes a report with a category, a type and a description.</span></li>
+              <li><span class="ar">آخر تحديث على Google Play ١٣ أغسطس ٢٠٢٦: دعم Android 16، والتحقق من الموقع بقى عند فتح التطبيق بدل الخلفية.</span><span class="en">The 13 August 2026 Play update added Android 16 support and moved the location check to app open instead of the background.</span></li>
+            </ul>
+            <p class="chips"><span>Flutter</span><span>Android</span><span>iOS</span><span>HR</span></p>
+            <div class="case__links">
+              <a href="https://play.google.com/store/apps/details?id=com.sjc.mdarj" target="_blank" rel="noopener">Google Play</a>
+              <a href="https://apps.apple.com/eg/app/sjc-internal/id6745820931" target="_blank" rel="noopener">App Store</a>
+            </div>
+          </div>
+          <div class="case__art case__art--one">
+            <figure class="phone phone--sm"><img src="assets/store/com.sjc.mdarj.jpg" alt="الشاشة الرئيسية لتطبيق SJC: الحضور والمصروفات والرواتب والإجازات" width="520" height="1130" loading="lazy"></figure>
+          </div>
+        </div>
+      </article>
+
+<article class="case">
+        <div class="case__head">
+          <p class="case__num">04</p>
           <div>
             <h3><span class="ar">أي شوب</span><span class="en">Any Shop</span></h3>
             <p class="case__sub"><span class="ar">متجر إلكتروني ولوحة تحكم للتاجر</span><span class="en">Storefront and merchant dashboard</span></p>
@@ -169,6 +217,7 @@
               <li><span class="ar">نفس المشروع بيخدم الكمبيوتر والموبايل بتخطيط بيتغيّر مع عرض الشاشة.</span><span class="en">One project serving desktop and phone widths with a layout that reflows.</span></li>
             </ul>
             <p class="chips"><span>Flutter Web</span><span>RTL</span><span>CSV</span><span>Responsive</span></p>
+            <p class="case__note"><span class="ar">منتج خاص · مفيش لينك عام لسه</span><span class="en">Own product · no public link yet</span></p>
           </div>
           <div class="case__art">
             <figure class="frame"><img src="assets/anyshop-dash.jpg" alt="Any Shop merchant dashboard overview in Arabic" width="1400" height="1241" loading="lazy"></figure>
@@ -176,10 +225,9 @@
           </div>
         </div>
       </article>
-
-      <article class="case">
+<article class="case">
         <div class="case__head">
-          <p class="case__num">04</p>
+          <p class="case__num">05</p>
           <div>
             <h3><span class="ar">رفاه</span><span class="en">Rafah</span></h3>
             <p class="case__sub"><span class="ar">تطبيق مزايا موظفين مع لوحة إدارة</span><span class="en">Employee benefits app with an admin panel</span></p>
@@ -197,6 +245,7 @@
               <li><span class="ar">حد عائلي وإعدادات للتطبيق والعروض من لوحة الإدارة.</span><span class="en">A family limit and app settings managed from the admin panel.</span></li>
             </ul>
             <p class="chips"><span>Flutter</span><span>QR</span><span>Admin</span><span>RTL</span></p>
+            <p class="case__note"><span class="ar">منتج خاص · مفيش لينك عام لسه</span><span class="en">Own product · no public link yet</span></p>
           </div>
           <div class="case__art case__art--mixed">
             <figure class="phone phone--sm"><img src="assets/rafah-home.jpg" alt="Rafah benefits app home with offers and categories" width="640" height="1385" loading="lazy"></figure>
@@ -204,10 +253,9 @@
           </div>
         </div>
       </article>
-
-      <article class="case">
+<article class="case">
         <div class="case__head">
-          <p class="case__num">05</p>
+          <p class="case__num">06</p>
           <div>
             <h3><span class="ar">MedLectures</span><span class="en">MedLectures</span></h3>
             <p class="case__sub"><span class="ar">محاضرات أوفلاين لطلبة الطب</span><span class="en">Offline lectures for medical students</span></p>
@@ -225,14 +273,14 @@
               <li><span class="ar">وضع ليلي للاعب، وفصول داخل المحاضرة بتوقيتات.</span><span class="en">A dark player with timed chapters inside each lecture.</span></li>
             </ul>
             <p class="chips"><span>Flutter</span><span>Offline</span><span>Encrypted</span><span>Moodle</span></p>
+            <p class="case__note"><span class="ar">منتج خاص · مفيش لينك عام لسه</span><span class="en">Own product · no public link yet</span></p>
           </div>
           <div class="case__art case__art--phones">
             <figure class="phone phone--sm"><img src="assets/medlectures-list.jpg" alt="MedLectures list with saved, downloading and locked lectures" width="640" height="1385" loading="lazy"></figure>
             <figure class="phone phone--sm phone--lift"><img src="assets/medlectures-player.jpg" alt="MedLectures offline player in airplane mode with chapters" width="640" height="1385" loading="lazy"></figure>
           </div>
         </div>
-      </article>
-    </div>
+      </article>    </div>
   </section>
 
   <section id="products" class="section section--tint">
