@@ -360,3 +360,27 @@ h1{
 
 .product__foot{display:flex !important;flex-direction:column;align-items:flex-start;gap:12px}
 .product__foot .product__cta{margin:0}
+
+/* ---------- selected work: role line, store links, one-phone art, own-product note ---------- */
+.case__role{
+  margin-top:16px;font-size:14.5px;color:var(--muted);
+  padding-inline-start:12px;border-inline-start:2px solid var(--line-2);
+}
+.case__links{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.case__links a{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 13px;border-radius:999px;border:1px solid #BFD4C8;
+  background:var(--green-tint);color:var(--green);
+  font-size:12.5px;font-weight:600;letter-spacing:.02em;
+  transition:background .2s var(--ease),border-color .2s var(--ease);
+}
+.case__links a:hover{background:#DCE9E1;border-color:var(--green)}
+.case__links a::after{content:"\2197";font-size:11px;opacity:.7}
+.case__note{
+  display:inline-flex;align-items:center;gap:7px;margin-top:20px;
+  padding:5px 12px;border-radius:999px;border:1px dashed var(--line-2);
+  font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--muted);
+}
+.case__art--one{justify-items:center}
+.case__art--one .phone{max-width:290px}
