@@ -51,7 +51,7 @@ then open http://localhost:8080/ . There is no install step and no test suite.
 | CV | replace `assets/Youssef-Helmy-CV.pdf` |
 | New certificate | add the image to `assets/`, add a `<figure class="cert">` in the `certfeat` block |
 | Store app card | one `<li class="app">` per app in the `apps` list |
-| Video for a project | `data-youtube` on the `.video` block in `work/<slug>.html` (line 60): paste the id or the full YouTube URL, empty means the "coming soon" block stays |
+| Video for a project | `data-youtube` on the `.video` block in `work/<slug>.html` (line 60): paste the id or the full YouTube URL, empty means the "coming soon" block stays. The faded screenshot behind the play mark is `img.video__poster` in the same block |
 | A project's screens | `work/<slug>.html`, one `<figure class="shot">` per screen; say in the caption where the screen came from |
 
 ## Deploy
