@@ -46,6 +46,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 html[data-lang="ar"] .en{display:none !important}
 html[data-lang="en"] .ar{display:none !important}
 
+section[id]{scroll-margin-block-start:86px}
 .wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(20px,5vw,44px)}
 .skip{position:absolute;inset-inline-start:-9999px;top:0}
 .skip:focus{inset-inline-start:12px;top:12px;background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:8px;z-index:99}
