@@ -5,7 +5,7 @@ No build step, no framework, no third-party scripts, no analytics, no forms.
 
 ## What it is / ما هو
 
-A single-page site: intro, selected work (5 case studies with real screenshots), products for sale
+A single-page site: intro, selected work (6 projects with real screenshots: three published store apps, three own products), products for sale
 (contact by WhatsApp or email), nine store apps, skills, path, certificates, contact and CV download.
 
 موقع من صفحة واحدة بالعربي (الافتراضي) وبزر للإنجليزي، ثابت بدون باك إند.
@@ -14,7 +14,8 @@ A single-page site: intro, selected work (5 case studies with real screenshots),
 
 Built: all sections above; Arabic RTL and English LTR; language choice saved in the browser; phone and desktop layouts; certificates (DEPI PDF with thumbnail, Udemy image with verify link).
 Not built: contact form (by design, contact is WhatsApp and email links); analytics; a custom domain; the five remaining course certificates (shown as text until images exist); the muslim app card (publisher not confirmed).
-Project status labels on the page ("In build", "Running", "Trial build") are deliberate. Keep them true.
+Project status labels on the page ("In build", "Running", "Trial build", "Live on Google Play") are deliberate. Keep them true.
+The three Mdarj cards carry one role line each ("built at Mdarj, published under the Mdarj account") because the CV does not break down what he wrote per app. Do not add feature credit there without his word.
 
 ## Layout
 
