@@ -71,6 +71,29 @@ body{font-family:'Tajawal','Noto Sans Arabic',Tahoma,-apple-system,BlinkMacSyste
 .token{flex-wrap:wrap}
 @media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.top{flex-direction:column;align-items:flex-start;gap:10px}}
 
+/* Below a phone width the tables become cards: one labelled row per value, so a
+   seven-column table stops squeezing into a 30px column. */
+.btn{white-space:nowrap}
+.det>summary{cursor:pointer;font-size:11px;color:var(--teal);font-weight:600;list-style:none}
+.det>summary::-webkit-details-marker{display:none}
+.det>summary::after{content:' +'}
+.det[open]>summary::after{content:' —'}
+.det[open]>span{display:block;margin-top:5px;white-space:normal}
+@media (max-width:720px){
+  .scroll{overflow:visible}
+  table,tbody,tr,td{display:block;width:auto}
+  thead{display:none}
+  tbody tr{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:10px;background:#fff}
+  tbody tr:last-child{margin-bottom:0}
+  tbody td{display:flex;align-items:baseline;gap:10px;border:0;padding:5px 0;font-size:12.5px;overflow-wrap:anywhere;word-break:break-word}
+  tbody td::before{content:attr(data-label);flex:0 0 36%;color:var(--muted);font-size:11px;font-weight:600}
+  tbody td[data-label=""]{padding-top:8px;gap:6px}
+  tbody td[data-label=""]::before{content:none}
+  tbody td>.mono{flex:1;min-width:0}
+  .acts{white-space:normal;text-align:start}
+  .panel-head{flex-wrap:wrap;gap:8px}
+}
+
 .demo-banner{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;padding:9px 24px;background:var(--amber-soft);color:#6B4700;font-size:12px;border-bottom:1px solid #F0DDB4}
 .demo-banner b{font-size:12px}
 .token label,.token input,#connect{display:none}
@@ -92,7 +115,7 @@ body{font-family:'Tajawal','Noto Sans Arabic',Tahoma,-apple-system,BlinkMacSyste
 <body>
 <div class="demo-banner">
   <b>نسخة تجريبية</b>
-  <span>بيانات وهمية لطلبة ومحاضرات وهمية. العرض للقراءة فقط، والتعديل مقفول.</span>
+  <span>بيانات تجريبية لطلبة ومحاضرات وهمية. العرض للقراءة فقط، والتعديل مقفول.</span>
 </div>
 <header class="top">
   <div class="brand">
@@ -149,6 +172,7 @@ const STRINGS = {
     size480: 'الحجم 480p (ميجابايت)', size720: 'الحجم 720p (ميجابايت)', licenceDays: 'أيام الترخيص دون اتصال', moodleCmId: 'رقم النشاط في Moodle',
     published: 'منشورة', videoId: 'معرّف فيديو VdoCipher', notSet: 'غير محدد', mapVideo: 'ربط الفيديو', changeVideo: 'تغيير الفيديو',
     mapped: 'مربوطة', noVideo: 'بلا فيديو', unpublished: 'غير منشورة', mismatch: 'غير متطابقة',
+    details: 'تفاصيل',
     moodleSite: 'موقع Moodle (النطاق)', moodleUserId: 'رقم المستخدم في Moodle', username: 'اسم المستخدم', fullName: 'الاسم الكامل', email: 'البريد الإلكتروني',
     plan: 'الخطة', planEnds: 'ينتهي', unlocked: 'المحاضرات', downloads: 'التحميلات', lastLogin: 'آخر دخول', status: 'الحالة',
     active: 'نشط', noPlan: 'بلا خطة', subscriptions: 'الاشتراكات', startsAt: 'يبدأ', endsAt: 'ينتهي', days: 'أو عدد الأيام من اليوم',
@@ -171,6 +195,7 @@ const STRINGS = {
     size480: 'Size 480p (MB)', size720: 'Size 720p (MB)', licenceDays: 'Offline licence days', moodleCmId: 'Moodle activity id',
     published: 'Published', videoId: 'VdoCipher video id', notSet: 'not set', mapVideo: 'Map video', changeVideo: 'Change video',
     mapped: 'Mapped', noVideo: 'No video', unpublished: 'Not published', mismatch: 'Mismatch',
+    details: 'Details',
     moodleSite: 'Moodle site (hostname)', moodleUserId: 'Moodle user id', username: 'Username', fullName: 'Full name', email: 'Email',
     plan: 'Plan', planEnds: 'Ends', unlocked: 'Lectures', downloads: 'Downloads', lastLogin: 'Last login', status: 'Status',
     active: 'Active', noPlan: 'No plan', subscriptions: 'Subscriptions', startsAt: 'Starts', endsAt: 'Ends', days: 'or number of days from today',
@@ -202,6 +227,10 @@ const el = (tag, attrs = {}, ...kids) => {
 const pick = (ar, en) => (state.lang === 'ar' ? ar || en : en || ar) || '';
 // Arabic-Indic digits in the Arabic dashboard, so it matches the app.
 const num = (v) => (state.lang === 'ar' ? String(v).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]) : String(v));
+// A zero count is a lone Arabic-Indic zero, which every Arabic font draws as a
+// single dot, so inside a table cell it reads as a stray mark. Counts of zero say
+// the word instead, the same way the KPI cards do.
+const count = (v) => (Number(v) === 0 ? t('noneCount') : num(v));
 
 function toast(msg, bad = false) {
   const n = $('#toast');
@@ -286,7 +315,14 @@ async function mutate(fn, okMsg) {
 
 function table(heads, rows, empty = t('none')) {
   const body = rows.length ? rows : [el('tr', {}, el('td', { colspan: heads.length, class: 'muted' }, empty))];
-  return el('table', {}, el('thead', {}, el('tr', {}, heads.map((h) => el('th', { class: h.startsWith('#') ? 'num' : '' }, h.replace(/^#/, ''))))), el('tbody', {}, body));
+  const node = el('table', {}, el('thead', {}, el('tr', {}, heads.map((h) => el('th', { class: h.startsWith('#') ? 'num' : '' }, h.replace(/^#/, ''))))), el('tbody', {}, body));
+  // Each cell carries its column name, so a narrow screen can show the row as a
+  // card with a label in front of every value instead of squeezing seven columns.
+  node.querySelectorAll('tbody tr').forEach((tr) => [...tr.children].forEach((td, i) => {
+    const head = (heads[i] || '').replace(/^#/, '');
+    td.setAttribute('data-label', head);
+  }));
+  return node;
 }
 const panel = (title, note, addLabel, onAdd, content) => el('div', { class: 'panel' },
   el('div', { class: 'panel-head' }, el('b', {}, title), el('span', { class: 'muted' }, note || ''),
@@ -318,7 +354,7 @@ async function viewCourses() {
   };
   const add = async () => { const v = await openForm(t('newCourse'), fields); if (v) mutate(() => api('/api/admin/courses', 'POST', toBody(v))); };
   return panel(t('courses'), '', t('add'), add, table([t('name'), t('moodleCourseId'), `#${t('lectureCount')}`, ''],
-    courses.map((c) => el('tr', {}, el('td', {}, pick(c.name_ar, c.name)), el('td', { class: 'mono' }, c.moodle_course_id ?? '—'), el('td', { class: 'num' }, num(c.lecture_count)), rowActions(edit(c), del(c))))));
+    courses.map((c) => el('tr', {}, el('td', {}, pick(c.name_ar, c.name)), el('td', { class: 'mono' }, c.moodle_course_id ?? '—'), el('td', { class: 'num' }, count(c.lecture_count)), rowActions(edit(c), del(c))))));
 }
 
 async function viewPlans() {
@@ -333,7 +369,7 @@ async function viewPlans() {
   const del = (p) => async () => { if (confirmed()) mutate(() => api(`/api/admin/plans/${p.id}`, 'DELETE'), t('deleted')); };
   const add = async () => { const v = await openForm(t('newPlan'), fields, { courseIds: [] }); if (v) mutate(() => api('/api/admin/plans', 'POST', v)); };
   return panel(t('plans'), '', t('add'), add, table([t('name'), t('planCourses'), `#${t('activeSubs')}`, ''],
-    plans.map((p) => el('tr', {}, el('td', {}, pick(p.name_ar, p.name)), el('td', {}, p.course_ids.map((i) => cname[i] || i).join('، ') || '—'), el('td', { class: 'num' }, num(p.active_subscriptions)), rowActions(edit(p), del(p))))));
+    plans.map((p) => el('tr', {}, el('td', {}, pick(p.name_ar, p.name)), el('td', {}, p.course_ids.map((i) => cname[i] || i).join('، ') || '—'), el('td', { class: 'num' }, count(p.active_subscriptions)), rowActions(edit(p), del(p))))));
 }
 
 async function viewLectures() {
@@ -393,7 +429,7 @@ async function viewStudents() {
     students.map((s) => {
       const active = s.plan_ends_at && new Date(s.plan_ends_at) > new Date();
       return el('tr', {}, el('td', {}, s.full_name || s.username), el('td', { class: 'mono', dir: 'ltr' }, `${s.moodle_site || ''} #${s.moodle_user_id}`),
-        el('td', {}, pick(s.plan_name_ar, s.plan_name) || '—'), el('td', {}, fmtDate(s.plan_ends_at)), el('td', { class: 'num' }, num(s.lectures_unlocked ?? 0)), el('td', { class: 'num' }, num(s.downloads ?? 0)),
+        el('td', {}, pick(s.plan_name_ar, s.plan_name) || '—'), el('td', {}, fmtDate(s.plan_ends_at)), el('td', { class: 'num' }, count(s.lectures_unlocked ?? 0)), el('td', { class: 'num' }, count(s.downloads ?? 0)),
         el('td', {}, fmtDate(s.last_login_at)), el('td', {}, active ? pill('ok', t('active')) : pill('none', t('noPlan'))),
         rowActions(editStudent(s), delStudent(s), el('button', { class: 'btn ghost sm', type: 'button', onclick: addSub(s) }, `+ ${t('subscriptions')}`)));
     })));
@@ -408,7 +444,8 @@ async function viewEvents() {
   return panel(t('events'), `${events.length}`, null, null, table([t('when'), t('event'), t('student'), t('lecture'), t('detail')],
     events.map((e) => el('tr', {}, el('td', {}, fmtDate(e.created_at)),
       el('td', {}, pill(['playback_blocked', 'download_failed'].includes(e.kind) ? 'bad' : e.kind === 'otp_issued' ? 'warn' : 'ok', e.kind)),
-      el('td', {}, e.student_name || '—'), el('td', {}, e.lecture_title || '—'), el('td', { class: 'mono', dir: 'ltr' }, JSON.stringify(e.meta || {}))))));
+      el('td', {}, e.student_name || '—'), el('td', {}, e.lecture_title || '—'),
+      el('td', {}, el('details', { class: 'det' }, el('summary', {}, t('details')), el('span', { class: 'mono', dir: 'ltr' }, JSON.stringify(e.meta || {}))))))));
 }
 
 const VIEWS = { students: viewStudents, plans: viewPlans, courses: viewCourses, lectures: viewLectures, events: viewEvents };
