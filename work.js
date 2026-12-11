@@ -7,8 +7,10 @@
   Array.prototype.forEach.call(blocks, function (el) {
     var v = el.querySelector('.video__el');
     if (!v) return;
-    var ready = false;
+    var ready = v.readyState >= 1;
+    if (ready) el.classList.add('has-video');
     v.addEventListener('loadedmetadata', function () { ready = true; el.classList.add('has-video'); });
+    v.addEventListener('canplay', function () { ready = true; el.classList.add('has-video'); });
     v.addEventListener('error', function () { ready = false; el.classList.remove('has-video', 'is-playing'); });
     el.addEventListener('click', function (e) {
       if (!ready) return;
