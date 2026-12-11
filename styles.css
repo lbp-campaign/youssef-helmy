@@ -171,6 +171,8 @@ h1{
 .status--live::before{background:var(--green)}
 
 .case__body{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(24px,4vw,50px);align-items:start}
+.case__body--text{grid-template-columns:1fr}
+.case__body--text .case__text{max-width:74ch}
 .case--lead .case__body{grid-template-columns:1fr .95fr}
 .case__text p{color:var(--ink-2);font-size:16px}
 .facts{margin-top:18px;display:grid;gap:10px}
