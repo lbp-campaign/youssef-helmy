@@ -413,6 +413,10 @@ h1{
 .video.is-playing .video__el{opacity:1;pointer-events:auto}
 .video.has-video{cursor:pointer}
 .video__cap{display:grid;justify-items:center;gap:6px}
+.video--bright::after{display:none}
+.video--bright .video__play{background:rgba(9,24,19,.55);border-color:rgba(255,255,255,.5)}
+.video--bright .video__cap{background:rgba(9,24,19,.62);backdrop-filter:blur(8px) saturate(.9);border-radius:14px;padding:10px 18px}
+
 .video:has(.video__poster--back){width:min(440px,100%);aspect-ratio:3/4;margin-inline:auto}
 .video:has(.video__poster--back)::after{background:radial-gradient(ellipse 84% 58% at 50% 40%,rgba(9,24,19,.58) 0%,rgba(9,24,19,.22) 70%,rgba(9,24,19,0) 100%)}
 .video:has(.video__poster--back) .video__ph{padding:0 12px}
