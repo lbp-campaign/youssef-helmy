@@ -92,7 +92,17 @@ body{font-family:'Tajawal','Noto Sans Arabic',Tahoma,-apple-system,BlinkMacSyste
   tbody td>.mono{flex:1;min-width:0}
   .acts{white-space:normal;text-align:start}
   .panel-head{flex-wrap:wrap;gap:8px}
+  tbody td::before{text-transform:uppercase}
+  .vid .full{display:none}
+  .vid .short{display:inline;flex:1;min-width:0}
+  .vid .copy{display:inline-flex;align-items:center;flex:0 0 auto}
+  tbody td.vid{gap:8px}
 }
+
+/* The VdoCipher id is 32 hex characters: nobody reads it, so a phone gets the first
+   eight and a copy button, and the whole id sits in the tooltip. Wide screens keep
+   the full id in its own column. */
+@media (min-width:721px){.vid .short,.vid .copy{display:none}}
 
 .demo-banner{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;padding:9px 24px;background:var(--amber-soft);color:#6B4700;font-size:12px;border-bottom:1px solid #F0DDB4}
 .demo-banner b{font-size:12px}
@@ -171,6 +181,7 @@ const STRINGS = {
     course: 'المقرر', title: 'العنوان', titleAr: 'العنوان بالعربية', lecturer: 'المحاضر', durationSeconds: 'المدة (ثوانٍ)',
     size480: 'الحجم 480p (ميجابايت)', size720: 'الحجم 720p (ميجابايت)', licenceDays: 'أيام الترخيص دون اتصال', moodleCmId: 'رقم النشاط في Moodle',
     published: 'منشورة', videoId: 'معرّف فيديو VdoCipher', notSet: 'غير محدد', mapVideo: 'ربط الفيديو', changeVideo: 'تغيير الفيديو',
+    copy: 'نسخ', copied: 'تم النسخ.', copyFailed: 'المتصفح منع النسخ.', copyId: 'نسخ معرّف الفيديو كامل',
     mapped: 'مربوطة', noVideo: 'بلا فيديو', unpublished: 'غير منشورة', mismatch: 'غير متطابقة',
     details: 'تفاصيل',
     moodleSite: 'موقع Moodle (النطاق)', moodleUserId: 'رقم المستخدم في Moodle', username: 'اسم المستخدم', fullName: 'الاسم الكامل', email: 'البريد الإلكتروني',
@@ -194,6 +205,7 @@ const STRINGS = {
     course: 'Course', title: 'Title', titleAr: 'Arabic title', lecturer: 'Lecturer', durationSeconds: 'Duration (seconds)',
     size480: 'Size 480p (MB)', size720: 'Size 720p (MB)', licenceDays: 'Offline licence days', moodleCmId: 'Moodle activity id',
     published: 'Published', videoId: 'VdoCipher video id', notSet: 'not set', mapVideo: 'Map video', changeVideo: 'Change video',
+    copy: 'Copy', copied: 'Copied.', copyFailed: 'The browser blocked copying.', copyId: 'Copy the full video id',
     mapped: 'Mapped', noVideo: 'No video', unpublished: 'Not published', mismatch: 'Mismatch',
     details: 'Details',
     moodleSite: 'Moodle site (hostname)', moodleUserId: 'Moodle user id', username: 'Username', fullName: 'Full name', email: 'Email',
@@ -251,6 +263,18 @@ async function api(path, method = 'GET', body) {
   const json = await res.json().catch(() => ({}));
   if (!res.ok) { const e = new Error(json.error || `${t('requestFailed')} (${res.status})`); e.status = res.status; e.code = json.code; throw e; }
   return json;
+}
+
+async function copyText(v) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(v); }
+    else {
+      const ta = document.createElement('textarea');
+      ta.value = v; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:-100px';
+      document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    }
+    toast(t('copied'));
+  } catch (e) { toast(t('copyFailed'), true); }
 }
 
 const fmtDate = (v) => (v ? new Date(v).toLocaleString(state.lang === 'ar' ? 'ar-EG' : undefined, { dateStyle: 'medium', timeStyle: 'short' }) : '—');
@@ -396,7 +420,11 @@ async function viewLectures() {
   };
   const statusPill = (l) => (!l.video_id ? pill('bad', t('noVideo')) : l.status === 'mapped' ? pill('ok', t('mapped')) : l.status === 'unpublished' ? pill('warn', t('unpublished')) : pill('warn', t('mismatch')));
   return panel(t('lectures'), t('mappingNote'), t('add'), add, table([t('lecture'), t('course'), t('videoId'), t('status'), t('published'), ''],
-    lectures.map((l) => el('tr', {}, el('td', {}, pick(l.title_ar, l.title)), el('td', {}, l.course), el('td', { class: 'mono' }, l.video_id || t('notSet')),
+    lectures.map((l) => el('tr', {}, el('td', {}, pick(l.title_ar, l.title)), el('td', {}, l.course), el('td', { class: 'mono vid' }, l.video_id
+        ? [el('span', { class: 'full', dir: 'ltr' }, l.video_id),
+           el('span', { class: 'short', dir: 'ltr', title: l.video_id }, `${l.video_id.slice(0, 8)}…`),
+           el('button', { class: 'btn ghost sm copy', type: 'button', title: t('copyId'), onclick: () => copyText(l.video_id) }, t('copy'))]
+        : t('notSet')),
       el('td', {}, statusPill(l)), el('td', {}, l.published ? '✓' : '—'),
       rowActions(edit(l), del(l), el('button', { class: 'btn ghost sm', type: 'button', onclick: mapIt(l) }, l.video_id ? t('changeVideo') : t('mapVideo')))))));
 }
