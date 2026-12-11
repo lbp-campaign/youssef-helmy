@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5C54'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3EML%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedLectures — لوحة الإدارة (نسخة تجريبية)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{
+  --ink:#0A1E22; --ink2:#2F4548; --muted:#6A7C7E; --line:#E3EAE8; --line2:#EEF3F2;
+  --bg:#F6F8F8; --card:#fff; --teal:#0F5C54; --mint:#E7F2EF; --amber:#DF9A2A;
+  --amber-soft:#FBF0DA; --red:#B3261E; --red-soft:#FBE7E5;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;background:#0B2B2E;color:#fff}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(140deg,#1B7A6E,#0E5C54);display:grid;place-items:center;font-weight:700;font-size:13px}
+.brand b{display:block;font-size:14px}
+.brand span{font-size:10px;letter-spacing:.5px;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.token{display:flex;align-items:center;gap:8px}
+.token label{font-size:11px;color:rgba(255,255,255,.6)}
+.token input{height:32px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;padding:0 10px;font-size:12px;width:190px}
+main{max-width:1180px;margin:0 auto;padding:22px 24px 60px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.stat .n{font-size:22px;font-weight:700;margin-top:6px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.stat .l{font-size:11px;color:var(--muted);font-weight:600}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tab{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:99px;padding:7px 14px;font-size:12px;font-weight:600;cursor:pointer}
+.tab.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border-bottom:1px solid var(--line2);font-size:12.5px}
+.muted{color:var(--muted);font-size:11.5px;font-weight:400}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:start;font-size:10px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);padding:9px 12px;border-bottom:1px solid var(--line2)}
+td{padding:9px 12px;border-bottom:1px solid var(--line2);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+th.num,td.num{text-align:center}
+.pill{display:inline-block;border-radius:99px;padding:3px 9px;font-size:10.5px;font-weight:600}
+.pill.ok{background:var(--mint);color:var(--teal)}
+.pill.warn{background:var(--amber-soft);color:#8A5B00}
+.pill.bad{background:var(--red-soft);color:var(--red)}
+.pill.none{background:#F0F3F3;color:#7C8B8A}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px}
+.btn{height:32px;padding:0 12px;border-radius:8px;border:0;background:var(--teal);color:#fff;font-size:12px;font-weight:600;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{height:26px;padding:0 9px;font-size:11px;border-radius:6px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 14px;border-radius:9px;font-size:12px;z-index:9}
+.toast.bad{background:var(--red)}
+
+.scroll{overflow-x:auto}
+.gap{height:16px}
+body{font-family:'Tajawal','Noto Sans Arabic',Tahoma,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+.panel-head .btn{margin-inline-start:12px}
+.acts{white-space:nowrap;text-align:end}
+.acts .btn{margin-inline-start:4px}
+.btn.danger{background:#fff;color:var(--red);border:1px solid var(--red-soft)}
+.modal{position:fixed;inset:0;background:rgba(10,30,34,.45);display:grid;place-items:center;z-index:8;padding:16px}
+.modal[hidden]{display:none}
+.modal-card{background:#fff;border-radius:14px;padding:20px;width:min(480px,100%);max-height:90vh;overflow:auto}
+.modal-card h3{margin:0 0 14px;font-size:15px}
+.field{display:block;margin-bottom:11px}
+.field span{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.field input:not([type=checkbox]),.field select{width:100%;height:36px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font:inherit;font-size:13px;background:#fff}
+.checks{display:flex;flex-wrap:wrap;gap:6px 14px}
+.check{font-size:12.5px}
+.actions{display:flex;gap:8px;margin-top:16px}
+.token{flex-wrap:wrap}
+@media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.top{flex-direction:column;align-items:flex-start;gap:10px}}
+
+.demo-banner{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;padding:9px 24px;background:var(--amber-soft);color:#6B4700;font-size:12px;border-bottom:1px solid #F0DDB4}
+.demo-banner b{font-size:12px}
+.token label,.token input,#connect{display:none}
+@media (max-width:720px){
+  main{padding:14px 12px 40px}
+  .demo-banner{padding:7px 12px;font-size:11px;gap:4px}
+  .top{padding:12px 12px}
+  .stat{padding:10px 12px}
+  .stat .n{font-size:19px}
+  .stat .l{font-size:10px}
+  .tab{padding:6px 11px;font-size:11.5px}
+  td,th{padding:7px 8px;font-size:11.5px}
+  th{font-size:9px}
+  .panel-head{padding:11px 12px}
+  .acts .btn{padding:0 7px}
+}
+</style>
+</head>
+<body>
+<div class="demo-banner">
+  <b>نسخة تجريبية</b>
+  <span>بيانات وهمية لطلبة ومحاضرات وهمية. العرض للقراءة فقط، والتعديل مقفول.</span>
+</div>
+<header class="top">
+  <div class="brand">
+    <div class="mark">ML</div>
+    <div><b id="brand-name">MedLectures</b><span data-i18n="admin"></span></div>
+  </div>
+  <div class="token">
+    <button id="lang" class="btn ghost sm" type="button"></button>
+    <label for="token" data-i18n="adminToken"></label>
+    <input id="token" type="password" placeholder="x-admin-token" autocomplete="off" dir="ltr">
+    <button id="connect" class="btn" type="button" data-i18n="connect"></button>
+  </div>
+</header>
+<main>
+  <section class="stats" id="stats"></section>
+  <nav class="tabs" id="tabs"></nav>
+  <section id="view"></section>
+</main>
+<div id="modal" class="modal" hidden><form id="modal-form" class="modal-card"></form></div>
+<div id="toast" class="toast" hidden></div>
+<script>
+window.__FIXTURES__ = {"/api/admin/overview":{"students":9,"active_students":7,"lectures":13,"mapped":10,"downloads_today":1,"blocked_today":3},"/api/admin/courses":{"courses":[{"id":4,"name":"Anatomy","name_ar":"التشريح","moodle_course_id":18,"lecture_count":3},{"id":1,"name":"Cardiology","name_ar":"أمراض القلب","moodle_course_id":12,"lecture_count":5},{"id":2,"name":"Pathology","name_ar":"علم الأمراض","moodle_course_id":14,"lecture_count":3},{"id":3,"name":"Pharmacology","name_ar":"علم الأدوية","moodle_course_id":16,"lecture_count":3}]},"/api/admin/plans":{"plans":[{"id":1,"name":"Cardiology + Pathology","name_ar":"القلب + علم الأمراض","course_ids":[1,2],"active_subscriptions":4},{"id":2,"name":"Full year","name_ar":"الباقة الكاملة","course_ids":[1,2,3,4],"active_subscriptions":3}]},"/api/admin/lectures/all":{"lectures":[{"id":12,"course_id":4,"course":"Anatomy","moodle_cm_id":901,"title":"Thorax: the mediastinum","title_ar":"الصدر: المنصف","lecturer":"د. طارق عبد العال","duration_seconds":2940,"size_480_mb":120,"size_720_mb":244,"licence_days":14,"published":true,"video_id":"a8b9c0d1e2f34a64b5c6d7e8f9a0b1c2","status":"mapped"},{"id":13,"course_id":4,"course":"Anatomy","moodle_cm_id":902,"title":"Upper limb nerves","title_ar":"أعصاب الطرف العلوي","lecturer":"د. طارق عبد العال","duration_seconds":2400,"size_480_mb":96,"size_720_mb":196,"licence_days":14,"published":true,"video_id":"b9c0d1e2f3a44b75c6d7e8f9a0b1c2d3","status":"mapped"},{"id":14,"course_id":4,"course":"Anatomy","moodle_cm_id":903,"title":"Abdomen: the peritoneum","title_ar":"البطن: البريتون","lecturer":"د. طارق عبد العال","duration_seconds":2160,"size_480_mb":88,"size_720_mb":180,"licence_days":14,"published":true,"video_id":"c0d1e2f3a4b54c86d7e8f9a0b1c2d3e4","status":"mapped"},{"id":1,"course_id":1,"course":"Cardiology","moodle_cm_id":601,"title":"Valvular heart disease","title_ar":"أمراض صمامات القلب","lecturer":"د. هناء فتحي","duration_seconds":2892,"size_480_mb":118,"size_720_mb":240,"licence_days":30,"published":true,"video_id":"a9eae096cd884dbba35153ee42a504a8","status":"mapped"},{"id":2,"course_id":1,"course":"Cardiology","moodle_cm_id":602,"title":"Atrial fibrillation","title_ar":"الرجفان الأذيني","lecturer":"د. هناء فتحي","duration_seconds":2380,"size_480_mb":96,"size_720_mb":198,"licence_days":30,"published":true,"video_id":"5de09f0dcbd74b449c9b5f4fc0f327ff","status":"mapped"},{"id":3,"course_id":1,"course":"Cardiology","moodle_cm_id":603,"title":"Beta blockers in practice","title_ar":"حاصرات بيتا في الممارسة","lecturer":"د. هناء فتحي","duration_seconds":2670,"size_480_mb":104,"size_720_mb":210,"licence_days":30,"published":false,"video_id":"1f8d3c07ab5e4f1992d6c4e0b7a83f51","status":"unpublished"},{"id":4,"course_id":1,"course":"Cardiology","moodle_cm_id":604,"title":"Heart failure: the first 48 hours","title_ar":"فشل القلب: أول ٤٨ ساعة","lecturer":"د. هناء فتحي","duration_seconds":3120,"size_480_mb":126,"size_720_mb":258,"licence_days":30,"published":true,"video_id":"b3c4d5e6f7a84b19c0d1e2f3a4b5c6d7","status":"mapped"},{"id":5,"course_id":1,"course":"Cardiology","moodle_cm_id":605,"title":"ECG interpretation, part 1","title_ar":"قراءة تخطيط القلب ١","lecturer":"د. هناء فتحي","duration_seconds":2040,"size_480_mb":84,"size_720_mb":172,"licence_days":30,"published":true,"video_id":"c4d5e6f7a8b94c20d1e2f3a4b5c6d7e8","status":"mapped"},{"id":6,"course_id":2,"course":"Pathology","moodle_cm_id":701,"title":"Chronic inflammation","title_ar":"الالتهاب المزمن","lecturer":"د. عمرو سالم","duration_seconds":2232,"size_480_mb":92,"size_720_mb":188,"licence_days":14,"published":true,"video_id":"7c2b19a4f0d84c62b8ee51a09d3f7b12","status":"mismatch"},{"id":7,"course_id":2,"course":"Pathology","moodle_cm_id":702,"title":"Wound healing","title_ar":"التئام الجروح","lecturer":"د. عمرو سالم","duration_seconds":2144,"size_480_mb":88,"size_720_mb":176,"licence_days":14,"published":true,"video_id":null,"status":null},{"id":8,"course_id":2,"course":"Pathology","moodle_cm_id":703,"title":"Neoplasia: the basics","title_ar":"الأورام: الأساسيات","lecturer":"د. عمرو سالم","duration_seconds":2760,"size_480_mb":110,"size_720_mb":224,"licence_days":14,"published":true,"video_id":"d5e6f7a8b9c04d31e2f3a4b5c6d7e8f9","status":"mapped"},{"id":9,"course_id":3,"course":"Pharmacology","moodle_cm_id":801,"title":"Antibiotics: the beta-lactams","title_ar":"المضادات الحيوية: البيتا لاكتام","lecturer":"د. مريم الشاذلي","duration_seconds":2580,"size_480_mb":100,"size_720_mb":204,"licence_days":30,"published":true,"video_id":"e6f7a8b9c0d14e42f3a4b5c6d7e8f9a0","status":"mapped"},{"id":10,"course_id":3,"course":"Pharmacology","moodle_cm_id":802,"title":"Anticoagulants","title_ar":"مضادات التخثر","lecturer":"د. مريم الشاذلي","duration_seconds":2310,"size_480_mb":94,"size_720_mb":190,"licence_days":30,"published":true,"video_id":"f7a8b9c0d1e24f53a4b5c6d7e8f9a0b1","status":"mapped"},{"id":11,"course_id":3,"course":"Pharmacology","moodle_cm_id":803,"title":"Drugs in pregnancy","title_ar":"الأدوية في الحمل","lecturer":"د. مريم الشاذلي","duration_seconds":1980,"size_480_mb":80,"size_720_mb":164,"licence_days":30,"published":true,"video_id":null,"status":null}]},"/api/admin/students":{"students":[{"id":9,"full_name":"علي حسن","username":"20220277","moodle_user_id":20220277,"last_login_at":"2026-12-10T15:03:14.630Z","plan_name":null,"plan_name_ar":null,"plan_ends_at":null,"lectures_unlocked":0,"downloads":0,"last_event_at":null},{"id":8,"full_name":"هبة مصطفى","username":"20220268","moodle_user_id":20220268,"last_login_at":"2026-12-10T15:03:14.629Z","plan_name":"Cardiology + Pathology","plan_name_ar":"القلب + علم الأمراض","plan_ends_at":"2027-02-18T15:03:14.630Z","lectures_unlocked":7,"downloads":1,"last_event_at":"2026-12-11T00:39:14.639Z"},{"id":7,"full_name":"كريم فؤاد","username":"20220259","moodle_user_id":20220259,"last_login_at":"2026-12-10T15:03:14.628Z","plan_name":"Cardiology + Pathology","plan_name_ar":"القلب + علم الأمراض","plan_ends_at":"2027-03-16T15:03:14.629Z","lectures_unlocked":7,"downloads":0,"last_event_at":"2026-12-10T22:15:14.639Z"},{"id":6,"full_name":"نورهان عادل","username":"20220247","moodle_user_id":20220247,"last_login_at":"2026-12-10T15:03:14.627Z","plan_name":"Full year","plan_name_ar":"الباقة الكاملة","plan_ends_at":"2027-03-08T15:03:14.628Z","lectures_unlocked":13,"downloads":1,"last_event_at":"2026-12-09T15:03:14.636Z"},{"id":5,"full_name":"عمر طارق","username":"20220233","moodle_user_id":20220233,"last_login_at":"2026-12-10T15:03:14.626Z","plan_name":null,"plan_name_ar":null,"plan_ends_at":null,"lectures_unlocked":0,"downloads":0,"last_event_at":"2026-12-11T08:20:02.635Z"},{"id":4,"full_name":"سلمى هاني","username":"20220214","moodle_user_id":20220214,"last_login_at":"2026-12-10T15:03:14.625Z","plan_name":"Full year","plan_name_ar":"الباقة الكاملة","plan_ends_at":"2027-01-09T15:03:14.626Z","lectures_unlocked":13,"downloads":0,"last_event_at":"2026-12-10T03:03:14.634Z"},{"id":3,"full_name":"يوسف كمال","username":"20220201","moodle_user_id":20220201,"last_login_at":"2026-12-10T15:03:14.624Z","plan_name":"Cardiology + Pathology","plan_name_ar":"القلب + علم الأمراض","plan_ends_at":"2027-03-06T15:03:14.625Z","lectures_unlocked":7,"downloads":1,"last_event_at":"2026-12-10T12:39:14.634Z"},{"id":2,"full_name":"منى عادل","username":"20220188","moodle_user_id":20220188,"last_login_at":"2026-12-10T15:03:14.623Z","plan_name":"Cardiology + Pathology","plan_name_ar":"القلب + علم الأمراض","plan_ends_at":"2027-02-27T15:03:14.624Z","lectures_unlocked":7,"downloads":0,"last_event_at":"2026-12-11T14:05:38.633Z"},{"id":1,"full_name":"أحمد سمير","username":"20220145","moodle_user_id":20220145,"last_login_at":"2026-12-10T15:03:14.621Z","plan_name":"Full year","plan_name_ar":"الباقة الكاملة","plan_ends_at":"2027-01-30T15:03:14.623Z","lectures_unlocked":13,"downloads":1,"last_event_at":"2026-12-11T12:39:14.632Z"}]},"/api/admin/subscriptions":{"subscriptions":[{"id":7,"student_id":7,"student_name":"كريم فؤاد","username":"20220259","plan_id":1,"plan_name":"Cardiology + Pathology","plan_name_ar":"القلب + علم الأمراض","starts_at":"2026-12-16T15:03:14.629Z","ends_at":"2027-03-16T15:03:14.629Z","active":false},{"id":6,"student_id":6,"student_name":"نورهان عادل","username":"20220247","plan_id":2,"plan_name":"Full year","plan_name_ar":"الباقة الكاملة","starts_at":"2026-12-08T15:03:14.628Z","ends_at":"2027-03-08T15:03:14.628Z","active":true},{"id":3,"student_id":3,"student_name":"يوسف كمال","username":"20220201","plan_id":1,"plan_name":"Cardiology + Pathology","plan_name_ar":"القلب + علم الأمراض","starts_at":"2026-12-06T15:03:14.625Z","ends_at":"2027-03-06T15:03:14.625Z","active":true},{"id":2,"student_id":2,"student_name":"منى عادل","username":"20220188","plan_id":1,"plan_name":"Cardiology + Pathology","plan_name_ar":"القلب + علم الأمراض","starts_at":"2026-11-29T15:03:14.624Z","ends_at":"2027-02-27T15:03:14.624Z","active":true},{"id":8,"student_id":8,"student_name":"هبة مصطفى","username":"20220268","plan_id":1,"plan_name":"Cardiology + Pathology","plan_name_ar":"القلب + علم الأمراض","starts_at":"2026-11-20T15:03:14.630Z","ends_at":"2027-02-18T15:03:14.630Z","active":true},{"id":1,"student_id":1,"student_name":"أحمد سمير","username":"20220145","plan_id":2,"plan_name":"Full year","plan_name_ar":"الباقة الكاملة","starts_at":"2026-11-01T15:03:14.623Z","ends_at":"2027-01-30T15:03:14.623Z","active":true},{"id":4,"student_id":4,"student_name":"سلمى هاني","username":"20220214","plan_id":2,"plan_name":"Full year","plan_name_ar":"الباقة الكاملة","starts_at":"2026-10-11T14:03:14.626Z","ends_at":"2027-01-09T15:03:14.626Z","active":true},{"id":5,"student_id":5,"student_name":"عمر طارق","username":"20220233","plan_id":1,"plan_name":"Cardiology + Pathology","plan_name_ar":"القلب + علم الأمراض","starts_at":"2026-10-28T14:03:14.627Z","ends_at":"2026-11-29T15:03:14.627Z","active":false}]},"/api/admin/events":{"events":[{"id":5,"kind":"download_started","created_at":"2026-12-11T14:05:38.633Z","device_id":"demo-20220188","meta":{},"student_name":"منى عادل","lecture_title":"Atrial fibrillation"},{"id":4,"kind":"otp_issued","created_at":"2026-12-11T13:51:14.633Z","device_id":"demo-20220188","meta":{"licenceDays":30},"student_name":"منى عادل","lecture_title":"Atrial fibrillation"},{"id":3,"kind":"playback_started","created_at":"2026-12-11T12:39:14.632Z","device_id":"demo-20220145","meta":{"offline":true},"student_name":"أحمد سمير","lecture_title":"Valvular heart disease"},{"id":21,"kind":"playback_blocked","created_at":"2026-12-11T12:10:26.638Z","device_id":"demo-20220188","meta":{"reason":"licence_expired"},"student_name":"منى عادل","lecture_title":"Valvular heart disease"},{"id":2,"kind":"download_completed","created_at":"2026-12-11T11:27:14.632Z","device_id":"demo-20220145","meta":{"sizeMb":118},"student_name":"أحمد سمير","lecture_title":"Valvular heart disease"},{"id":1,"kind":"otp_issued","created_at":"2026-12-11T10:15:14.631Z","device_id":"demo-20220145","meta":{"licenceDays":30},"student_name":"أحمد سمير","lecture_title":"Valvular heart disease"},{"id":11,"kind":"playback_blocked","created_at":"2026-12-11T08:20:02.635Z","device_id":"demo-20220233","meta":{"reason":"licence_expired"},"student_name":"عمر طارق","lecture_title":"Atrial fibrillation"},{"id":10,"kind":"playback_blocked","created_at":"2026-12-11T07:51:14.635Z","device_id":"demo-20220233","meta":{"reason":"licence_expired"},"student_name":"عمر طارق","lecture_title":"Valvular heart disease"},{"id":24,"kind":"otp_issued","created_at":"2026-12-11T00:39:14.639Z","device_id":"demo-20220268","meta":{"licenceDays":30},"student_name":"هبة مصطفى","lecture_title":"Valvular heart disease"},{"id":25,"kind":"playback_started","created_at":"2026-12-10T22:15:14.639Z","device_id":"demo-20220259","meta":{"offline":true},"student_name":"كريم فؤاد","lecture_title":"Upper limb nerves"},{"id":7,"kind":"download_completed","created_at":"2026-12-10T12:39:14.634Z","device_id":"demo-20220201","meta":{"sizeMb":126},"student_name":"يوسف كمال","lecture_title":"Heart failure: the first 48 hours"},{"id":6,"kind":"otp_issued","created_at":"2026-12-10T10:15:14.633Z","device_id":"demo-20220201","meta":{"licenceDays":30},"student_name":"يوسف كمال","lecture_title":"Heart failure: the first 48 hours"},{"id":8,"kind":"playback_started","created_at":"2026-12-10T03:03:14.634Z","device_id":"demo-20220214","meta":{"offline":true},"student_name":"سلمى هاني","lecture_title":"Antibiotics: the beta-lactams"},{"id":9,"kind":"otp_issued","created_at":"2026-12-10T00:39:14.634Z","device_id":"demo-20220214","meta":{"licenceDays":30},"student_name":"سلمى هاني","lecture_title":"Anticoagulants"},{"id":14,"kind":"download_failed","created_at":"2026-12-09T15:03:14.636Z","device_id":"demo-20220247","meta":{"reason":"network"},"student_name":"نورهان عادل","lecture_title":"Upper limb nerves"},{"id":13,"kind":"download_completed","created_at":"2026-12-09T12:39:14.636Z","device_id":"demo-20220247","meta":{"sizeMb":120},"student_name":"نورهان عادل","lecture_title":"Thorax: the mediastinum"},{"id":12,"kind":"otp_issued","created_at":"2026-12-09T10:15:14.635Z","device_id":"demo-20220247","meta":{"licenceDays":14},"student_name":"نورهان عادل","lecture_title":"Thorax: the mediastinum"},{"id":15,"kind":"download_failed","created_at":"2026-12-08T05:27:14.636Z","device_id":"demo-20220259","meta":{"reason":"otp_expired"},"student_name":"كريم فؤاد","lecture_title":"Chronic inflammation"},{"id":18,"kind":"playback_started","created_at":"2026-12-07T17:27:14.637Z","device_id":"demo-20220268","meta":{"offline":true},"student_name":"هبة مصطفى","lecture_title":"Neoplasia: the basics"},{"id":17,"kind":"download_completed","created_at":"2026-12-07T15:03:14.637Z","device_id":"demo-20220268","meta":{"sizeMb":110},"student_name":"هبة مصطفى","lecture_title":"Neoplasia: the basics"},{"id":16,"kind":"otp_issued","created_at":"2026-12-07T12:39:14.636Z","device_id":"demo-20220268","meta":{"licenceDays":14},"student_name":"هبة مصطفى","lecture_title":"Neoplasia: the basics"},{"id":19,"kind":"playback_started","created_at":"2026-12-06T10:15:14.638Z","device_id":"demo-20220145","meta":{"offline":true},"student_name":"أحمد سمير","lecture_title":"ECG interpretation, part 1"},{"id":20,"kind":"deleted","created_at":"2026-12-06T03:03:14.638Z","device_id":"demo-20220214","meta":{"reason":"student removed the download"},"student_name":"سلمى هاني","lecture_title":"Abdomen: the peritoneum"},{"id":22,"kind":"playback_started","created_at":"2026-12-05T12:39:14.639Z","device_id":"demo-20220201","meta":{"offline":true},"student_name":"يوسف كمال","lecture_title":"Atrial fibrillation"},{"id":23,"kind":"otp_issued","created_at":"2026-12-05T05:27:14.639Z","device_id":"demo-20220247","meta":{"licenceDays":30},"student_name":"نورهان عادل","lecture_title":"Antibiotics: the beta-lactams"}]}};
+// The dashboard asks for an admin token before it renders anything. In the demo
+// there is no server and no token: this placeholder satisfies that check.
+sessionStorage.setItem('adminToken', 'demo');
+// Answer every API call from the captured fixtures. Writes are refused so a
+// visitor cannot pretend to change data that does not exist.
+window.fetch = async function (input, opts) {
+  const url = typeof input === 'string' ? input : (input && input.url) || '';
+  const route = url.split('?')[0];
+  const method = ((opts && opts.method) || 'GET').toUpperCase();
+  const reply = (status, body) => ({ ok: status < 400, status, json: async () => body });
+  if (method !== 'GET') {
+    return reply(403, { error: 'نسخة تجريبية: العرض للقراءة فقط', code: 'demo_read_only' });
+  }
+  if (!(route in window.__FIXTURES__)) return reply(404, { error: 'not in this demo' });
+  return reply(200, JSON.parse(JSON.stringify(window.__FIXTURES__[route])));
+};
+</script>
+<script>/* Admin strings. Arabic is the default; English is the second language.
+   To add a string, add the key to both objects. */
+const STRINGS = {
+  ar: {
+    admin: 'لوحة الإدارة', adminToken: 'رمز الإدارة', connect: 'اتصال', lang: 'English',
+    enterToken: 'أدخل رمز الإدارة لتحميل البيانات.', tokenRejected: 'تم رفض رمز الإدارة.',
+    activeStudents: 'الطلاب النشطون', lecturesMapped: 'محاضرات مربوطة', downloadsToday: 'تحميلات اليوم', blockedToday: 'محاولات محظورة اليوم', noneCount: 'لا شيء',
+    students: 'الطلاب', plans: 'الخطط', courses: 'المقررات', lectures: 'المحاضرات', events: 'السجل',
+    add: 'إضافة', edit: 'تعديل', del: 'حذف', save: 'حفظ', cancel: 'إلغاء', saved: 'تم الحفظ.', deleted: 'تم الحذف.',
+    confirmDelete: 'هل أنت متأكد من الحذف؟', confirmForce: 'يحتوي المقرر على محاضرات. حذف المقرر سيحذف محاضراته أيضاً. متابعة؟',
+    name: 'الاسم', nameAr: 'الاسم بالعربية', nameEn: 'الاسم بالإنجليزية', moodleCourseId: 'رقم المقرر في Moodle', lectureCount: 'عدد المحاضرات',
+    newCourse: 'مقرر جديد', newPlan: 'خطة جديدة', newLecture: 'محاضرة جديدة', newStudent: 'طالب جديد', newSubscription: 'اشتراك جديد',
+    planCourses: 'المقررات المشمولة', activeSubs: 'اشتراكات نشطة',
+    course: 'المقرر', title: 'العنوان', titleAr: 'العنوان بالعربية', lecturer: 'المحاضر', durationSeconds: 'المدة (ثوانٍ)',
+    size480: 'الحجم 480p (ميجابايت)', size720: 'الحجم 720p (ميجابايت)', licenceDays: 'أيام الترخيص دون اتصال', moodleCmId: 'رقم النشاط في Moodle',
+    published: 'منشورة', videoId: 'معرّف فيديو VdoCipher', notSet: 'غير محدد', mapVideo: 'ربط الفيديو', changeVideo: 'تغيير الفيديو',
+    mapped: 'مربوطة', noVideo: 'بلا فيديو', unpublished: 'غير منشورة', mismatch: 'غير متطابقة',
+    moodleSite: 'موقع Moodle (النطاق)', moodleUserId: 'رقم المستخدم في Moodle', username: 'اسم المستخدم', fullName: 'الاسم الكامل', email: 'البريد الإلكتروني',
+    plan: 'الخطة', planEnds: 'ينتهي', unlocked: 'المحاضرات', downloads: 'التحميلات', lastLogin: 'آخر دخول', status: 'الحالة',
+    active: 'نشط', noPlan: 'بلا خطة', subscriptions: 'الاشتراكات', startsAt: 'يبدأ', endsAt: 'ينتهي', days: 'أو عدد الأيام من اليوم',
+    when: 'الوقت', event: 'الحدث', student: 'الطالب', lecture: 'المحاضرة', detail: 'التفاصيل',
+    none: 'لا توجد بيانات بعد.', requestFailed: 'فشل الطلب', shown: 'معروض',
+    mappingNote: 'لا تعمل المحاضرة إلا إذا كانت مربوطة ومنشورة.',
+    hintSite: 'مثال: learn.example.edu', hintDays: 'اتركه فارغاً إن حددت تاريخ الانتهاء',
+  },
+  en: {
+    admin: 'admin', adminToken: 'Admin token', connect: 'Connect', lang: 'العربية',
+    enterToken: 'Enter the admin token to load data.', tokenRejected: 'Admin token rejected.',
+    activeStudents: 'Active students', lecturesMapped: 'Lectures mapped', downloadsToday: 'Downloads today', blockedToday: 'Blocked attempts today', noneCount: 'None',
+    students: 'Students', plans: 'Plans', courses: 'Courses', lectures: 'Lectures', events: 'Events',
+    add: 'Add', edit: 'Edit', del: 'Delete', save: 'Save', cancel: 'Cancel', saved: 'Saved.', deleted: 'Deleted.',
+    confirmDelete: 'Delete this?', confirmForce: 'This course has lectures. Deleting it deletes them too. Continue?',
+    name: 'Name', nameAr: 'Arabic name', nameEn: 'English name', moodleCourseId: 'Moodle course id', lectureCount: 'Lectures',
+    newCourse: 'New course', newPlan: 'New plan', newLecture: 'New lecture', newStudent: 'New student', newSubscription: 'New subscription',
+    planCourses: 'Courses included', activeSubs: 'Active subscriptions',
+    course: 'Course', title: 'Title', titleAr: 'Arabic title', lecturer: 'Lecturer', durationSeconds: 'Duration (seconds)',
+    size480: 'Size 480p (MB)', size720: 'Size 720p (MB)', licenceDays: 'Offline licence days', moodleCmId: 'Moodle activity id',
+    published: 'Published', videoId: 'VdoCipher video id', notSet: 'not set', mapVideo: 'Map video', changeVideo: 'Change video',
+    mapped: 'Mapped', noVideo: 'No video', unpublished: 'Not published', mismatch: 'Mismatch',
+    moodleSite: 'Moodle site (hostname)', moodleUserId: 'Moodle user id', username: 'Username', fullName: 'Full name', email: 'Email',
+    plan: 'Plan', planEnds: 'Ends', unlocked: 'Lectures', downloads: 'Downloads', lastLogin: 'Last login', status: 'Status',
+    active: 'Active', noPlan: 'No plan', subscriptions: 'Subscriptions', startsAt: 'Starts', endsAt: 'Ends', days: 'or number of days from today',
+    when: 'When', event: 'Event', student: 'Student', lecture: 'Lecture', detail: 'Detail',
+    none: 'Nothing here yet.', requestFailed: 'Request failed', shown: 'shown',
+    mappingNote: 'A lecture plays only when it is mapped and published.',
+    hintSite: 'e.g. learn.example.edu', hintDays: 'leave empty if you set an end date',
+  },
+};
+</script>
+<script>/* MedLectures admin. Talks to /api/admin/* with the x-admin-token header. Arabic (RTL) by default. */
+const state = {
+  token: sessionStorage.getItem('adminToken') || '',
+  lang: localStorage.getItem('adminLang') || 'ar',
+  view: 'students',
+};
+const t = (k) => STRINGS[state.lang][k] ?? STRINGS.en[k] ?? k;
+const $ = (s) => document.querySelector(s);
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  Object.entries(attrs).forEach(([k, v]) => {
+    if (k === 'class') n.className = v;
+    else if (k.startsWith('on')) n[k] = v;
+    else if (v !== false && v !== null && v !== undefined) n.setAttribute(k, v === true ? '' : v);
+  });
+  kids.flat().forEach((c) => c !== null && c !== undefined && n.append(c.nodeType ? c : document.createTextNode(String(c))));
+  return n;
+};
+const pick = (ar, en) => (state.lang === 'ar' ? ar || en : en || ar) || '';
+// Arabic-Indic digits in the Arabic dashboard, so it matches the app.
+const num = (v) => (state.lang === 'ar' ? String(v).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]) : String(v));
+
+function toast(msg, bad = false) {
+  const n = $('#toast');
+  n.textContent = msg;
+  n.className = `toast${bad ? ' bad' : ''}`;
+  n.hidden = false;
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => (n.hidden = true), 2800);
+}
+
+async function api(path, method = 'GET', body) {
+  const res = await fetch(path, {
+    method,
+    headers: { 'Content-Type': 'application/json', 'x-admin-token': state.token },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  if (res.status === 401) throw new Error(t('tokenRejected'));
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) { const e = new Error(json.error || `${t('requestFailed')} (${res.status})`); e.status = res.status; e.code = json.code; throw e; }
+  return json;
+}
+
+const fmtDate = (v) => (v ? new Date(v).toLocaleString(state.lang === 'ar' ? 'ar-EG' : undefined, { dateStyle: 'medium', timeStyle: 'short' }) : '—');
+const toLocalInput = (v) => { if (!v) return ''; const d = new Date(v); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); };
+
+/* ---------------------------------------------------------------- form modal */
+
+function openForm(title, fields, initial = {}) {
+  return new Promise((resolve) => {
+    const form = $('#modal-form');
+    form.innerHTML = '';
+    const inputs = {};
+    form.append(el('h3', {}, title));
+    fields.forEach((f) => {
+      let input;
+      const val = initial[f.key];
+      if (f.type === 'select') {
+        input = el('select', {}, ...f.options.map((o) => el('option', { value: o.value, selected: String(o.value) === String(val) }, o.label)));
+      } else if (f.type === 'multi') {
+        input = el('div', { class: 'checks' }, ...f.options.map((o) => el('label', { class: 'check' },
+          el('input', { type: 'checkbox', value: o.value, checked: (val || []).map(Number).includes(Number(o.value)) }), ' ', o.label)));
+      } else if (f.type === 'checkbox') {
+        input = el('input', { type: 'checkbox', checked: val !== false && val !== undefined ? !!val : f.default === true });
+      } else {
+        input = el('input', {
+          type: f.type === 'datetime' ? 'datetime-local' : f.type || 'text',
+          value: f.type === 'datetime' ? toLocalInput(val) : val ?? '',
+          placeholder: f.hint || '', dir: f.ltr ? 'ltr' : false, required: f.required, readonly: f.readonly, min: f.type === 'number' ? '0' : false,
+        });
+      }
+      inputs[f.key] = input;
+      form.append(el('label', { class: 'field' }, el('span', {}, f.label + (f.required ? ' *' : '')), input));
+    });
+    const close = (v) => { $('#modal').hidden = true; resolve(v); };
+    form.append(el('div', { class: 'actions' },
+      el('button', { class: 'btn', type: 'submit' }, t('save')),
+      el('button', { class: 'btn ghost', type: 'button', onclick: () => close(null) }, t('cancel'))));
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const out = {};
+      fields.forEach((f) => {
+        const i = inputs[f.key];
+        if (f.type === 'multi') out[f.key] = [...i.querySelectorAll('input:checked')].map((x) => Number(x.value));
+        else if (f.type === 'checkbox') out[f.key] = i.checked;
+        else if (f.type === 'datetime') out[f.key] = i.value ? new Date(i.value).toISOString() : '';
+        else if (f.type === 'number') out[f.key] = i.value === '' ? null : Number(i.value);
+        else if (f.type === 'select') out[f.key] = i.value === '' ? null : /^\d+$/.test(i.value) ? Number(i.value) : i.value;
+        else out[f.key] = i.value.trim();
+      });
+      close(out);
+    };
+    $('#modal').hidden = false;
+    form.querySelector('input,select')?.focus();
+  });
+}
+
+async function mutate(fn, okMsg) {
+  try { await fn(); toast(okMsg || t('saved')); await render(); } catch (err) { toast(err.message, true); }
+}
+
+/* ------------------------------------------------------------------- tables */
+
+function table(heads, rows, empty = t('none')) {
+  const body = rows.length ? rows : [el('tr', {}, el('td', { colspan: heads.length, class: 'muted' }, empty))];
+  return el('table', {}, el('thead', {}, el('tr', {}, heads.map((h) => el('th', { class: h.startsWith('#') ? 'num' : '' }, h.replace(/^#/, ''))))), el('tbody', {}, body));
+}
+const panel = (title, note, addLabel, onAdd, content) => el('div', { class: 'panel' },
+  el('div', { class: 'panel-head' }, el('b', {}, title), el('span', { class: 'muted' }, note || ''),
+    addLabel ? el('button', { class: 'btn sm', type: 'button', onclick: onAdd }, `+ ${addLabel}`) : null),
+  el('div', { class: 'scroll' }, content));
+const pill = (cls, text) => el('span', { class: `pill ${cls}` }, text);
+const rowActions = (onEdit, onDelete, extra) => el('td', { class: 'acts' }, extra || null,
+  onEdit ? el('button', { class: 'btn ghost sm', type: 'button', onclick: onEdit }, t('edit')) : null,
+  onDelete ? el('button', { class: 'btn danger sm', type: 'button', onclick: onDelete }, t('del')) : null);
+const confirmed = (msg = t('confirmDelete')) => window.confirm(msg);
+
+/* -------------------------------------------------------------------- views */
+
+async function viewCourses() {
+  const { courses } = await api('/api/admin/courses');
+  const fields = [
+    { key: 'nameAr', label: t('nameAr'), required: state.lang === 'ar' },
+    { key: 'name', label: t('nameEn'), required: true, ltr: true },
+    { key: 'moodleCourseId', label: t('moodleCourseId'), type: 'number' },
+  ];
+  const toBody = (v) => ({ name: v.name, nameAr: v.nameAr, moodleCourseId: v.moodleCourseId });
+  const edit = (c) => async () => { const v = await openForm(t('edit'), fields, { name: c.name, nameAr: c.name_ar, moodleCourseId: c.moodle_course_id }); if (v) mutate(() => api(`/api/admin/courses/${c.id}`, 'PUT', toBody(v))); };
+  const del = (c) => async () => {
+    if (!confirmed()) return;
+    mutate(async () => {
+      try { await api(`/api/admin/courses/${c.id}`, 'DELETE'); }
+      catch (err) { if (err.code === 'has_lectures' && confirmed(t('confirmForce'))) await api(`/api/admin/courses/${c.id}?force=true`, 'DELETE'); else throw err; }
+    }, t('deleted'));
+  };
+  const add = async () => { const v = await openForm(t('newCourse'), fields); if (v) mutate(() => api('/api/admin/courses', 'POST', toBody(v))); };
+  return panel(t('courses'), '', t('add'), add, table([t('name'), t('moodleCourseId'), `#${t('lectureCount')}`, ''],
+    courses.map((c) => el('tr', {}, el('td', {}, pick(c.name_ar, c.name)), el('td', { class: 'mono' }, c.moodle_course_id ?? '—'), el('td', { class: 'num' }, num(c.lecture_count)), rowActions(edit(c), del(c))))));
+}
+
+async function viewPlans() {
+  const [{ plans }, { courses }] = await Promise.all([api('/api/admin/plans'), api('/api/admin/courses')]);
+  const cname = Object.fromEntries(courses.map((c) => [c.id, pick(c.name_ar, c.name)]));
+  const fields = [
+    { key: 'nameAr', label: t('nameAr'), required: state.lang === 'ar' },
+    { key: 'name', label: t('nameEn'), required: true, ltr: true },
+    { key: 'courseIds', label: t('planCourses'), type: 'multi', options: courses.map((c) => ({ value: c.id, label: pick(c.name_ar, c.name) })) },
+  ];
+  const edit = (p) => async () => { const v = await openForm(t('edit'), fields, { name: p.name, nameAr: p.name_ar, courseIds: p.course_ids }); if (v) mutate(() => api(`/api/admin/plans/${p.id}`, 'PUT', v)); };
+  const del = (p) => async () => { if (confirmed()) mutate(() => api(`/api/admin/plans/${p.id}`, 'DELETE'), t('deleted')); };
+  const add = async () => { const v = await openForm(t('newPlan'), fields, { courseIds: [] }); if (v) mutate(() => api('/api/admin/plans', 'POST', v)); };
+  return panel(t('plans'), '', t('add'), add, table([t('name'), t('planCourses'), `#${t('activeSubs')}`, ''],
+    plans.map((p) => el('tr', {}, el('td', {}, pick(p.name_ar, p.name)), el('td', {}, p.course_ids.map((i) => cname[i] || i).join('، ') || '—'), el('td', { class: 'num' }, num(p.active_subscriptions)), rowActions(edit(p), del(p))))));
+}
+
+async function viewLectures() {
+  const [{ lectures }, { courses }] = await Promise.all([api('/api/admin/lectures/all'), api('/api/admin/courses')]);
+  const fields = [
+    { key: 'courseId', label: t('course'), type: 'select', options: courses.map((c) => ({ value: c.id, label: pick(c.name_ar, c.name) })) },
+    { key: 'titleAr', label: t('titleAr') },
+    { key: 'title', label: t('title'), required: true, ltr: true },
+    { key: 'lecturer', label: t('lecturer') },
+    { key: 'durationSeconds', label: t('durationSeconds'), type: 'number' },
+    { key: 'size480Mb', label: t('size480'), type: 'number' },
+    { key: 'size720Mb', label: t('size720'), type: 'number' },
+    { key: 'licenceDays', label: t('licenceDays'), type: 'number' },
+    { key: 'moodleCmId', label: t('moodleCmId'), type: 'number' },
+    { key: 'published', label: t('published'), type: 'checkbox', default: true },
+  ];
+  const toForm = (l) => ({ courseId: l.course_id, title: l.title, titleAr: l.title_ar, lecturer: l.lecturer, durationSeconds: l.duration_seconds, size480Mb: l.size_480_mb, size720Mb: l.size_720_mb, licenceDays: l.licence_days, moodleCmId: l.moodle_cm_id, published: l.published });
+  const add = async () => { const v = await openForm(t('newLecture'), fields, { courseId: courses[0]?.id }); if (v) mutate(() => api('/api/admin/lectures', 'POST', v)); };
+  const edit = (l) => async () => { const v = await openForm(t('edit'), fields, toForm(l)); if (v) mutate(() => api(`/api/admin/lectures/${l.id}`, 'PUT', v)); };
+  const del = (l) => async () => { if (confirmed()) mutate(() => api(`/api/admin/lectures/${l.id}`, 'DELETE'), t('deleted')); };
+  const mapIt = (l) => async () => {
+    const v = await openForm(l.video_id ? t('changeVideo') : t('mapVideo'), [{ key: 'videoId', label: t('videoId'), required: true, ltr: true }], { videoId: l.video_id });
+    if (v) mutate(() => api(`/api/admin/mappings/${l.id}`, 'PUT', { videoId: v.videoId, durationSeconds: l.duration_seconds }));
+  };
+  const statusPill = (l) => (!l.video_id ? pill('bad', t('noVideo')) : l.status === 'mapped' ? pill('ok', t('mapped')) : l.status === 'unpublished' ? pill('warn', t('unpublished')) : pill('warn', t('mismatch')));
+  return panel(t('lectures'), t('mappingNote'), t('add'), add, table([t('lecture'), t('course'), t('videoId'), t('status'), t('published'), ''],
+    lectures.map((l) => el('tr', {}, el('td', {}, pick(l.title_ar, l.title)), el('td', {}, l.course), el('td', { class: 'mono' }, l.video_id || t('notSet')),
+      el('td', {}, statusPill(l)), el('td', {}, l.published ? '✓' : '—'),
+      rowActions(edit(l), del(l), el('button', { class: 'btn ghost sm', type: 'button', onclick: mapIt(l) }, l.video_id ? t('changeVideo') : t('mapVideo')))))));
+}
+
+async function viewStudents() {
+  const [{ students }, { subscriptions }, { plans }] = await Promise.all([api('/api/admin/students'), api('/api/admin/subscriptions'), api('/api/admin/plans')]);
+  const planOpts = plans.map((p) => ({ value: p.id, label: pick(p.name_ar, p.name) }));
+  const studentFields = (creating) => [
+    { key: 'moodleSite', label: t('moodleSite'), required: true, ltr: true, hint: t('hintSite'), readonly: !creating },
+    { key: 'moodleUserId', label: t('moodleUserId'), type: 'number', required: true, readonly: !creating },
+    { key: 'username', label: t('username'), required: true, ltr: true },
+    { key: 'fullName', label: t('fullName') },
+    { key: 'email', label: t('email'), ltr: true },
+  ];
+  const subFields = [
+    { key: 'planId', label: t('plan'), type: 'select', options: planOpts },
+    { key: 'startsAt', label: t('startsAt'), type: 'datetime' },
+    { key: 'endsAt', label: t('endsAt'), type: 'datetime' },
+    { key: 'days', label: t('days'), type: 'number', hint: t('hintDays') },
+  ];
+  const addStudent = async () => { const v = await openForm(t('newStudent'), studentFields(true)); if (v) mutate(() => api('/api/admin/students', 'POST', v)); };
+  const editStudent = (s) => async () => { const v = await openForm(t('edit'), studentFields(false), { moodleSite: s.moodle_site || '', moodleUserId: s.moodle_user_id, username: s.username, fullName: s.full_name, email: s.email }); if (v) mutate(() => api(`/api/admin/students/${s.id}`, 'PUT', v)); };
+  const delStudent = (s) => async () => { if (confirmed()) mutate(() => api(`/api/admin/students/${s.id}`, 'DELETE'), t('deleted')); };
+  const addSub = (s) => async () => { const v = await openForm(`${t('newSubscription')}: ${s.full_name || s.username}`, subFields, { planId: plans[0]?.id, startsAt: new Date().toISOString() }); if (v) mutate(() => api('/api/admin/subscriptions', 'POST', { studentId: s.id, ...v, startsAt: v.startsAt || undefined, endsAt: v.endsAt || undefined, days: v.days || undefined })); };
+  const editSub = (x) => async () => { const v = await openForm(t('edit'), subFields.slice(0, 3), { planId: x.plan_id, startsAt: x.starts_at, endsAt: x.ends_at }); if (v) mutate(() => api(`/api/admin/subscriptions/${x.id}`, 'PUT', v)); };
+  const delSub = (x) => async () => { if (confirmed()) mutate(() => api(`/api/admin/subscriptions/${x.id}`, 'DELETE'), t('deleted')); };
+
+  const studentsPanel = panel(t('students'), `${students.length} ${t('shown')}`, t('add'), addStudent, table(
+    [t('student'), 'Moodle', t('plan'), t('planEnds'), `#${t('unlocked')}`, `#${t('downloads')}`, t('lastLogin'), t('status'), ''],
+    students.map((s) => {
+      const active = s.plan_ends_at && new Date(s.plan_ends_at) > new Date();
+      return el('tr', {}, el('td', {}, s.full_name || s.username), el('td', { class: 'mono', dir: 'ltr' }, `${s.moodle_site || ''} #${s.moodle_user_id}`),
+        el('td', {}, pick(s.plan_name_ar, s.plan_name) || '—'), el('td', {}, fmtDate(s.plan_ends_at)), el('td', { class: 'num' }, num(s.lectures_unlocked ?? 0)), el('td', { class: 'num' }, num(s.downloads ?? 0)),
+        el('td', {}, fmtDate(s.last_login_at)), el('td', {}, active ? pill('ok', t('active')) : pill('none', t('noPlan'))),
+        rowActions(editStudent(s), delStudent(s), el('button', { class: 'btn ghost sm', type: 'button', onclick: addSub(s) }, `+ ${t('subscriptions')}`)));
+    })));
+  const subsPanel = panel(t('subscriptions'), '', null, null, table([t('student'), t('plan'), t('startsAt'), t('endsAt'), t('status'), ''],
+    subscriptions.map((x) => el('tr', {}, el('td', {}, x.student_name || x.username), el('td', {}, pick(x.plan_name_ar, x.plan_name)), el('td', {}, fmtDate(x.starts_at)), el('td', {}, fmtDate(x.ends_at)),
+      el('td', {}, x.active ? pill('ok', t('active')) : pill('none', '—')), rowActions(editSub(x), delSub(x))))));
+  return el('div', {}, studentsPanel, el('div', { class: 'gap' }), subsPanel);
+}
+
+async function viewEvents() {
+  const { events } = await api('/api/admin/events?limit=100');
+  return panel(t('events'), `${events.length}`, null, null, table([t('when'), t('event'), t('student'), t('lecture'), t('detail')],
+    events.map((e) => el('tr', {}, el('td', {}, fmtDate(e.created_at)),
+      el('td', {}, pill(['playback_blocked', 'download_failed'].includes(e.kind) ? 'bad' : e.kind === 'otp_issued' ? 'warn' : 'ok', e.kind)),
+      el('td', {}, e.student_name || '—'), el('td', {}, e.lecture_title || '—'), el('td', { class: 'mono', dir: 'ltr' }, JSON.stringify(e.meta || {}))))));
+}
+
+const VIEWS = { students: viewStudents, plans: viewPlans, courses: viewCourses, lectures: viewLectures, events: viewEvents };
+
+async function renderStats() {
+  const s = await api('/api/admin/overview');
+  const box = $('#stats');
+  box.innerHTML = '';
+  // A lone Arabic-Indic zero (٠) is a single dot in every Arabic font, so a zero
+  // counter reads as a stray mark in a big KPI card. The app already says "لا محاضرات"
+  // rather than "٠ محاضرات"; the dashboard says "لا شيء" for the same reason.
+  const kpi = (v) => (v === 0 ? t('noneCount') : num(v));
+  [[t('activeStudents'), `${s.active_students} / ${s.students}`], [t('lecturesMapped'), `${s.mapped} / ${s.lectures}`], [t('downloadsToday'), s.downloads_today], [t('blockedToday'), s.blocked_today]]
+    .forEach(([l, v]) => box.append(el('div', { class: 'stat' }, el('div', { class: 'l' }, l), el('div', { class: 'n' }, kpi(v)))));
+}
+
+function renderTabs() {
+  const nav = $('#tabs');
+  nav.innerHTML = '';
+  Object.keys(VIEWS).forEach((k) => nav.append(el('button', { class: `tab${state.view === k ? ' on' : ''}`, type: 'button', onclick: () => { state.view = k; render(); } }, t(k))));
+}
+
+async function render() {
+  renderTabs();
+  if (!state.token) { toast(t('enterToken'), true); return; }
+  try {
+    await renderStats();
+    const content = await VIEWS[state.view]();
+    $('#view').replaceChildren(content);
+  } catch (err) { toast(err.message, true); }
+}
+
+function applyLang() {
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach((n) => (n.textContent = t(n.dataset.i18n)));
+  $('#lang').textContent = t('lang');
+}
+
+$('#lang').onclick = () => { state.lang = state.lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('adminLang', state.lang); applyLang(); render(); };
+$('#connect').onclick = () => { state.token = $('#token').value.trim(); sessionStorage.setItem('adminToken', state.token); render(); };
+$('#modal').onclick = (e) => { if (e.target.id === 'modal') { $('#modal-form').querySelector('button[type=button]')?.click(); } };
+$('#token').value = state.token;
+applyLang();
+render();
+</script>
+</body>
+</html>
