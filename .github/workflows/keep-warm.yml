@@ -65,8 +65,10 @@ jobs:
           while :; do
             for url in $TARGETS; do
               # HEAD, follow nothing, never fail the job: a sleeping service is the point.
-              code=$(curl -s -o /dev/null -w '%{http_code}' -I --max-time 75 "$url" || true)
-              echo "$(date -u +%H:%M:%SZ) ${code:-000} $url"
+              # time_total is the evidence that matters: a sleeping service answers in ~20-30s,
+              # a warm one in well under a second. Both are printed so the log shows which happened.
+              out=$(curl -s -o /dev/null -w '%{http_code} %{time_total}s' -I --max-time 75 "$url" || true)
+              echo "$(date -u +%H:%M:%SZ) ${out:-000} $url"
             done
             [ "$(date +%s)" -ge "$deadline" ] && break
             sleep 60
