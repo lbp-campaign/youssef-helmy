@@ -3,27 +3,29 @@
 # WHAT THIS IS FOR
 # The demo services below run on Render's free plan. A free service spins down after 15 minutes
 # without traffic, and the next visitor waits ~20-35 seconds on a loading page. That is what a
-# client sees if they open a link we just sent, so this workflow pings each service every five
-# minutes to keep it awake.
+# client sees if they open a link we just sent, so this workflow keeps them awake.
 #
 # DO NOT DELETE THIS FILE. If it stops, the demo links go back to a 20-35 second stall, and a cold
 # stall is what loses a client who was only half interested.
 #
-# WHY THE SCHEDULE IS A WINDOW AND NOT 24/7
-# Render gives a workspace 750 free instance hours per calendar month, shared by every free
-# service, and suspends ALL of them for the rest of the month once the hours run out. Three
-# services awake around the clock would need about 2,160 hours, so a 24/7 ping would take the
-# demos offline after roughly ten days, which is worse than a cold start.
+# WHY IT LOOPS INSTEAD OF PINGING ON A CRON EVERY FIVE MINUTES
+# The obvious version is `cron: */5 * * * *`. It does not work reliably: GitHub treats frequent
+# schedules as best-effort, and in practice those runs are delayed by 5-30 minutes or dropped, which
+# is longer than Render's 15 minute idle window. So instead the schedule starts ONE job at the
+# beginning of the window and that job pings in a loop, which is exact.
 #
-# The window below keeps all three awake 09:00-14:59 Cairo (6 hours a day, ~540 hours a month) and
-# leaves about 210 hours for real visitors. Outside the window they sleep. Before sending a link
-# outside those hours, run this workflow by hand: Actions -> keep-warm -> Run workflow, two minutes
-# ahead, and it wakes the services once.
+# WHY THE WINDOW AND NOT 24/7
+# Render gives a workspace 750 free instance hours per calendar month, shared by every free service,
+# and suspends ALL of them for the rest of the month once the hours run out. Three services awake
+# around the clock would need about 2,160 hours, so a 24/7 warm would take the demos offline after
+# roughly ten days, which is worse than a cold start. The window below keeps all three awake
+# 09:00-14:59 Cairo (6 hours a day, ~540 hours a month) and leaves about 210 for real visitors.
+# Outside it they sleep. Before sending a link outside those hours, run this by hand:
+# Actions -> keep-warm -> Run workflow, with hours=1, two minutes ahead.
 #
 # CAVEATS worth knowing before trusting it:
-# - GitHub's shortest schedule is 5 minutes, and scheduled runs are best-effort: under load they
-#   are often delayed by 5-15 minutes. That still fits inside Render's 15 minute idle window, but
-#   a badly delayed run can let a service sleep.
+# - If GitHub skips the single scheduled start, that day is not warmed. The manual run is the
+#   fallback, and it is the one to use before a demo that matters.
 # - GitHub disables scheduled workflows on a public repository after 60 days with no commits.
 # - HEAD requests are used on purpose: they count as inbound traffic and cost a few bytes.
 
@@ -31,45 +33,49 @@ name: keep-warm
 
 on:
   schedule:
-    # Every 5 minutes, 07:00-12:59 UTC = 09:00-14:59 in Cairo (UTC+2).
-    - cron: "*/5 * * * *"   # TEMP during verification
+    # 07:00 UTC = 09:00 in Cairo (UTC+2). The job then loops for six hours.
+    - cron: "0 7 * * *"
   workflow_dispatch:
     inputs:
+      hours:
+        description: "How many hours to keep pinging (0.35 = 21 minutes)"
+        required: false
+        default: "1"
       targets:
         description: "Space separated URLs to wake"
         required: false
         default: "https://anyshop-storefront.onrender.com https://anyshop-vendor.onrender.com https://rafah-app.onrender.com"
-      minutes:
-        description: "Keep pinging for this many minutes (0 = a single pass)"
-        required: false
-        default: "0"
 
 permissions: {}
 
+# One warm loop at a time: a manual run should not stack on top of the scheduled one and double
+# the instance hours.
 concurrency:
   group: keep-warm
   cancel-in-progress: false
 
 jobs:
-  ping:
+  warm:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 370
     steps:
-      - name: Wake the demos
+      - name: Ping until the window closes
         env:
           TARGETS: ${{ inputs.targets || 'https://anyshop-storefront.onrender.com https://anyshop-vendor.onrender.com https://rafah-app.onrender.com' }}
-          MINUTES: ${{ inputs.minutes || '0' }}
+          HOURS: ${{ inputs.hours || '6' }}
+          INTERVAL_SECONDS: "240"
         run: |
           set -u
-          deadline=$(( $(date +%s) + MINUTES * 60 ))
+          end=$(( $(date +%s) + ${HOURS%.*} * 3600 + 0 ))
+          echo "warming until $(date -u -d @$end +%FT%TZ), every ${INTERVAL_SECONDS}s"
           while :; do
             for url in $TARGETS; do
-              # HEAD, follow nothing, never fail the job: a sleeping service is the point.
-              # time_total is the evidence that matters: a sleeping service answers in ~20-30s,
-              # a warm one in well under a second. Both are printed so the log shows which happened.
+              # time_total is the evidence that matters: a sleeping service answers in ~20-30s, a
+              # warm one in well under a second. Both are printed so the log shows which happened.
               out=$(curl -s -o /dev/null -w '%{http_code} %{time_total}s' -I --max-time 75 "$url" || true)
               echo "$(date -u +%H:%M:%SZ) ${out:-000} $url"
             done
-            [ "$(date +%s)" -ge "$deadline" ] && break
-            sleep 60
+            [ "$(date +%s)" -ge "$end" ] && break
+            sleep "$INTERVAL_SECONDS"
           done
+          echo "window closed"
