@@ -21,7 +21,7 @@
 # roughly ten days, which is worse than a cold start. The window below keeps all three awake
 # 09:00-14:59 Cairo (6 hours a day, ~540 hours a month) and leaves about 210 for real visitors.
 # Outside it they sleep. Before sending a link outside those hours, run this by hand:
-# Actions -> keep-warm -> Run workflow, with hours=1, two minutes ahead.
+# Actions -> keep-warm -> Run workflow, with minutes=30, two minutes ahead.
 #
 # CAVEATS worth knowing before trusting it:
 # - If GitHub skips the single scheduled start, that day is not warmed. The manual run is the
@@ -37,10 +37,10 @@ on:
     - cron: "0 7 * * *"
   workflow_dispatch:
     inputs:
-      hours:
-        description: "How many hours to keep pinging (0.35 = 21 minutes)"
+      minutes:
+        description: "How many minutes to keep pinging (0 = one pass)"
         required: false
-        default: "1"
+        default: "60"
       targets:
         description: "Space separated URLs to wake"
         required: false
@@ -62,11 +62,11 @@ jobs:
       - name: Ping until the window closes
         env:
           TARGETS: ${{ inputs.targets || 'https://anyshop-storefront.onrender.com https://anyshop-vendor.onrender.com https://rafah-app.onrender.com' }}
-          HOURS: ${{ inputs.hours || '6' }}
+          MINUTES: ${{ inputs.minutes || '360' }}
           INTERVAL_SECONDS: "240"
         run: |
           set -u
-          end=$(( $(date +%s) + ${HOURS%.*} * 3600 + 0 ))
+          end=$(( $(date +%s) + MINUTES * 60 ))
           echo "warming until $(date -u -d @$end +%FT%TZ), every ${INTERVAL_SECONDS}s"
           while :; do
             for url in $TARGETS; do
