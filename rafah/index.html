@@ -95,7 +95,7 @@
         <h2>شوفه بيتحرك</h2>
       </div>
       <figure style="margin:0">
-        <div class="demo-video demo-video--phone" data-video><div class="phone phone--video"><video class="video__el" src="../work/rafah.mp4" poster="../assets/product/poster-rafah.jpg" preload="metadata" muted loop playsinline></video><button class="demo-video__play" type="button" aria-label="شغّل الفيديو"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.53.85l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5Z"/></svg> شغّل التسجيل</span></button></div></div>
+        <div class="demo-video demo-video--phone" data-video><div class="phone phone--video"><video class="video__el" src="../work/rafah.mp4" poster="../assets/product/poster-rafah.jpg" preload="none" controls muted loop playsinline></video><span class="demo-video__badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.53.85l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5Z"/></svg></span></div></div>
         <figcaption class="demo-video__cap">نظرة على التطبيق من ملف التصميم.</figcaption>
       </figure>
     </div>
@@ -153,17 +153,8 @@
   var box = document.querySelector('[data-video]');
   if (!box) return;
   var v = box.querySelector('video');
-  var btn = box.querySelector('.demo-video__play');
-  function play() {
-    var p = v.play();
-    if (p && p.catch) p.catch(function () { box.classList.remove('is-playing'); });
-  }
   v.addEventListener('playing', function () { box.classList.add('is-playing'); });
-  btn.addEventListener('click', function (e) { e.preventDefault(); play(); });
-  v.addEventListener('click', function () {
-    if (!box.classList.contains('is-playing')) return;
-    if (v.paused) { play(); } else { v.pause(); }
-  });
+  v.addEventListener('pause', function () { if (v.currentTime === 0) box.classList.remove('is-playing'); });
 })();
 </script>
 </body>
