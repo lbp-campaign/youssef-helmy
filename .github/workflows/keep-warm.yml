@@ -32,7 +32,7 @@ name: keep-warm
 on:
   schedule:
     # Every 5 minutes, 07:00-12:59 UTC = 09:00-14:59 in Cairo (UTC+2).
-    - cron: "*/5 7-12 * * *"
+    - cron: "*/5 * * * *"   # TEMP during verification
   workflow_dispatch:
     inputs:
       targets:
