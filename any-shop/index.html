@@ -163,6 +163,7 @@
   v.addEventListener('playing', function () { box.classList.add('is-playing'); });
   btn.addEventListener('click', function (e) { e.preventDefault(); play(); });
   v.addEventListener('click', function () {
+    if (!box.classList.contains('is-playing')) return;
     if (v.paused) { play(); } else { v.pause(); }
   });
 })();
