@@ -155,10 +155,10 @@
   var v = box.querySelector('video');
   var btn = box.querySelector('.demo-video__play');
   function play() {
-    box.classList.add('is-playing');
     var p = v.play();
     if (p && p.catch) p.catch(function () { box.classList.remove('is-playing'); });
   }
+  v.addEventListener('playing', function () { box.classList.add('is-playing'); });
   btn.addEventListener('click', function (e) { e.preventDefault(); play(); });
   v.addEventListener('click', function () {
     if (v.paused) { play(); } else { v.pause(); }
