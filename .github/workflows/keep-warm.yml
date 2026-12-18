@@ -2,42 +2,34 @@
 #
 # WHAT THIS IS FOR
 # The demo services below run on Render's free plan. A free service spins down after 15 minutes
-# without traffic, and the next visitor waits ~20-35 seconds on a loading page. That is what a
-# client sees if they open a link we just sent, so this workflow keeps them awake when people look.
+# without traffic, and the next visitor waits ~20-35 seconds on a loading page. Running this
+# workflow wakes them ahead of a demo.
 #
-# DO NOT DELETE THIS FILE. If it stops, the demo links go back to a 20-35 second stall, and a cold
-# stall is what loses a client who was only half interested.
+# IT NEVER RUNS ON ITS OWN, ON PURPOSE
+# The owner's instruction is that nothing pings unless he asks for it. So there is no schedule, no
+# cron, no daily window: the only trigger is a manual run from the Actions tab or the API.
 #
-# WHEN IT RUNS, AND WHY THOSE HOURS
-# The posts go out at 20:30 on Sunday, Tuesday, Thursday and Saturday, so the services need to be
-# awake then and for the hours after it. This warms 19:30-23:30 Cairo on those four days:
-# 4 hours x 4 days x ~4.3 weeks = about 70 instance hours a month.
+# HOW TO USE IT
+# Actions -> keep-warm -> Run workflow. Set minutes to how long the demo needs to stay warm
+# (30 is a good default; each extra minute keeps three services awake for three more instance
+# minutes). Then send the link.
 #
-# WHY NOT MORE THAN THAT
+# WHY NOT KEEP IT RUNNING ALL DAY
 # Render gives a workspace 750 free instance hours per calendar month, shared by every free service,
 # and suspends ALL of them for the rest of the month once the hours run out. Three services awake
-# around the clock would need about 2,160 hours and would take the demos offline after ten days.
-# 70 hours leaves the rest of the quota for real visitors. Outside the window the services sleep;
-# run this by hand (Actions -> keep-warm -> Run workflow, minutes=30) two minutes before a demo.
+# around the clock would need about 2,160 hours, so a permanent ping would take the demos offline
+# after ten days, which is worse than a cold start.
 #
-# WHY IT LOOPS INSTEAD OF PINGING ON A CRON EVERY FIVE MINUTES
-# GitHub treats frequent schedules as best-effort and in practice delays them by 5-30 minutes, which
-# is longer than Render's 15 minute idle window; an every-5-minutes version produced no runs at all
-# in half an hour. So one job starts at the window and pings in a loop, which is exact.
-#
-# CAVEATS worth knowing before trusting it:
-# - If GitHub skips the single scheduled start, that evening is not warmed. The manual run is the
-#   fallback, and it is the one to use before a demo that matters.
-# - GitHub disables scheduled workflows on a public repository after 60 days with no commits.
+# CAVEATS
+# - A manual run is a job on a public repository, so it costs nothing against any minutes quota.
+# - GitHub disables scheduled workflows on public repositories after 60 days without commits. There
+#   is no schedule here, so that does not apply; the workflow stays dispatchable.
 # - HEAD requests are used on purpose: they count as inbound traffic and cost a few bytes.
 
 name: keep-warm
 
 on:
-  schedule:
-    # 17:30 UTC = 19:30 Cairo (UTC+2), Sunday, Tuesday, Thursday and Saturday. The job then loops
-    # for four hours, to 23:30 Cairo.
-    - cron: "30 17 * * 0,2,4,6"
+  # Manual only. Do not add a schedule: the owner does not want the demos pinged unless he asks.
   workflow_dispatch:
     inputs:
       minutes:
@@ -51,8 +43,7 @@ on:
 
 permissions: {}
 
-# One warm loop at a time: a manual run should not stack on top of the scheduled one and double
-# the instance hours.
+# One warm loop at a time, so two manual runs cannot stack and double the instance hours.
 concurrency:
   group: keep-warm
   cancel-in-progress: false
@@ -62,10 +53,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 250
     steps:
-      - name: Ping until the window closes
+      - name: Ping until the requested window closes
         env:
           TARGETS: ${{ inputs.targets || 'https://anyshop-storefront.onrender.com https://anyshop-vendor.onrender.com https://rafah-app.onrender.com' }}
-          MINUTES: ${{ inputs.minutes || '240' }}
+          MINUTES: ${{ inputs.minutes || '30' }}
           INTERVAL_SECONDS: "240"
         run: |
           set -u
