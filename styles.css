@@ -213,6 +213,8 @@ h1{
 .product:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:var(--shadow-s)}
 .product__top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .product h3{font-size:1.05rem}
+.product h3 a{transition:color .2s}
+.product h3 a:hover{color:var(--green)}
 .product__tag{
   font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;
   color:var(--muted);
